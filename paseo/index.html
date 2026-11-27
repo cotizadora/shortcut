@@ -104,7 +104,7 @@ details p{margin:6px 0}
 <p>Cada uno lleva su servicio y su plato.</p>
 </details>
 
-<p class="nota">Las longanizas parten en 2 paquetes de Líder (20 longanizas). La carne parte del plan del grupo: 5 kg cada 16 personas. El pan sigue a las longanizas que se compran: cada marraqueta trae 2 pedazos y cada pedazo es un choripán. Al sumar o quitar personas se ajustan solas, y lo que cambies a mano se mantiene. La cuota se redondea hacia arriba a la centena y se calcula con el supermercado que elijas en cada producto. La carne se vende en piezas, así que el total final depende del peso. Las bebidas ya van donadas. Si eliges más de un corte de carne, baja los kilos de cada uno con −. Precios revisados el 26/11/2026; las ofertas pueden cambiar.</p>
+<p class="nota">Las longanizas parten en 2 paquetes de Líder (20 longanizas). La carne parte del plan del grupo: 5 kg cada 16 personas. El pan sigue a las longanizas que se compran: cada marraqueta se parte en 2 mitades y cada mitad en 2 pedazos: 4 choripanes por marraqueta. Al sumar o quitar personas se ajustan solas, y lo que cambies a mano se mantiene. La cuota se redondea hacia arriba a la centena y se calcula con el supermercado que elijas en cada producto. La carne se vende en piezas, así que el total final depende del peso. Las bebidas ya van donadas. Si eliges más de un corte de carne, baja los kilos de cada uno con −. Precios revisados el 26/11/2026; las ofertas pueden cambiar.</p>
 </main>
 
 <script>
@@ -131,9 +131,9 @@ var P=[
  auto:function(){return 20},txt:function(q){var z=this.t==="J"?4:10,k=Math.ceil(q/z);return k+(k==1?" paquete":" paquetes")+"\n("+k*z+" longanizas)"},
  L:{u:"$3.790 paquete de 10",pk:function(q){var k=Math.ceil(q/10);return k+(k==1?" paquete":" paquetes")+" = "+k*10+" un."},url:"https://www.lider.cl/ip/Longanizas-Tradicionales-10-Un-0-8-kg/00780190701446",c:function(q){return Math.ceil(q/10)*3790}},
  J:{u:"$4.990 paquete de 4",pk:function(q){var k=Math.ceil(q/4);return k+(k==1?" paquete":" paquetes")+" = "+k*4+" un."},url:"https://www.jumbo.cl/longaniza-angus-la-preferida-500-g-4-unidades/p",c:function(q){return Math.ceil(q/4)*4990}}},
-{id:"pan",nom:"Marraquetas para los choripanes",sub:"Se calcula sola: 1 marraqueta = 2 pedazos = 2 choripanes",emo:"🥖",on:true,paso:1,
+{id:"pan",nom:"Marraquetas para los choripanes",sub:"Se calcula sola: 1 marraqueta = 4 pedazos = 4 choripanes",emo:"🥖",on:true,paso:1,
  img:"d9573ef4-075c-4232-9d6e-51f5f9c9113d.12542c32db85fdc4ebc9cacb115f2e9e.jpeg",
- auto:function(){return Math.ceil(compradas()/2)},
+ auto:function(){return Math.ceil(compradas()/4)},
  txt:function(q){return q+(q==1?" marraqueta":" marraquetas")},
  L:{u:"$230 c/u",url:"https://www.lider.cl/ip/Pan-Marraqueta-Unidad/00228610000000",c:function(q){return q*230}},
  J:{u:"$2.090/kg aprox.",url:"https://www.jumbo.cl/marraqueta-grande-jumbo-v2-kg/p",c:function(q){return q*230}}},
@@ -215,7 +215,7 @@ h+='<div class="item'+(p.opt?' opc':'')+'" id="c'+i+'">'+
 '<div class="p" id="L'+i+'"><div class="tn" id="nL'+i+'">Líder</div><b id="pL'+i+'"></b>'+p.L.u+'<span class="pk" id="kL'+i+'"></span><span class="bar" id="bL'+i+'"></span><a href="'+p.L.url+'" target="_blank" rel="noopener">ver precio ➜</a></div>'+
 '<div class="p" id="J'+i+'"><div class="tn" id="nJ'+i+'">Jumbo</div><b id="pJ'+i+'"></b>'+p.J.u+'<span class="pk" id="kJ'+i+'"></span><span class="bar" id="bJ'+i+'"></span><a href="'+p.J.url+'" target="_blank" rel="noopener">ver precio ➜</a></div>'+
 '</div></div>'+
-(p.id==="pan"?'<div class="ppc"><svg viewBox="0 0 300 90" width="100%" style="max-width:320px"><g fill="#e0a45c" stroke="#8a5a2b" stroke-width="2"><ellipse cx="38" cy="45" rx="24" ry="20"/><ellipse cx="74" cy="45" rx="24" ry="20"/></g><line x1="56" y1="27" x2="56" y2="63" stroke="#8a5a2b" stroke-width="2" stroke-dasharray="4 3"/><text x="56" y="85" font-size="11" text-anchor="middle" fill="#333">1 marraqueta</text><text x="122" y="50" font-size="22" text-anchor="middle" fill="#7a1f12">➜</text><g fill="#e0a45c" stroke="#8a5a2b" stroke-width="2"><ellipse cx="180" cy="45" rx="24" ry="20"/><ellipse cx="250" cy="45" rx="24" ry="20"/></g><g fill="#b5402a"><rect x="158" y="40" width="44" height="10" rx="5"/><rect x="228" y="40" width="44" height="10" rx="5"/></g><text x="215" y="85" font-size="11" text-anchor="middle" fill="#333">2 pedazos = 2 choripanes</text></svg><div class="small2" id="ppTxt"></div></div>':'')+
+(p.id==="pan"?'<div class="ppc"><svg viewBox="0 0 330 92" width="100%" style="max-width:340px"><g fill="#e0a45c" stroke="#8a5a2b" stroke-width="2"><ellipse cx="22" cy="40" rx="15" ry="14"/><ellipse cx="50" cy="40" rx="15" ry="14"/><ellipse cx="78" cy="40" rx="15" ry="14"/><ellipse cx="106" cy="40" rx="15" ry="14"/></g><line x1="64" y1="22" x2="64" y2="58" stroke="#7a1f12" stroke-width="2.5" stroke-dasharray="4 3"/><line x1="36" y1="26" x2="36" y2="54" stroke="#8a5a2b" stroke-width="1.5" stroke-dasharray="3 3"/><line x1="92" y1="26" x2="92" y2="54" stroke="#8a5a2b" stroke-width="1.5" stroke-dasharray="3 3"/><text x="64" y="74" font-size="11" text-anchor="middle" fill="#333">1 marraqueta</text><text x="64" y="88" font-size="9" text-anchor="middle" fill="#666">2 mitades, cada una en 2</text><text x="146" y="46" font-size="22" text-anchor="middle" fill="#7a1f12">➜</text><g fill="#e0a45c" stroke="#8a5a2b" stroke-width="2"><ellipse cx="185" cy="40" rx="15" ry="14"/><ellipse cx="225" cy="40" rx="15" ry="14"/><ellipse cx="265" cy="40" rx="15" ry="14"/><ellipse cx="305" cy="40" rx="15" ry="14"/></g><g fill="#b5402a"><rect x="168" y="36" width="34" height="8" rx="4"/><rect x="208" y="36" width="34" height="8" rx="4"/><rect x="248" y="36" width="34" height="8" rx="4"/><rect x="288" y="36" width="34" height="8" rx="4"/></g><text x="245" y="74" font-size="11" text-anchor="middle" fill="#333">4 pedazos = 4 choripanes</text></svg><div class="small2" id="ppTxt"></div></div>':'')+
 '</div>';
 });
 el("lista").innerHTML=h;
@@ -252,7 +252,7 @@ el("k"+i).textContent=act?"✔":"";
 if(act){tL+=l;tJ+=j;tot+=(p.t==="J"?j:l);}
 });
 var lq=compradas(),pq=0;P.forEach(function(p){if(p.id==="pan")pq=p.on?cant(p):0;});
-el("ppTxt").textContent=lq+" longanizas = "+lq+" choripanes → necesitan "+Math.ceil(lq/2)+" marraquetas. Estás llevando "+pq+" marraquetas ("+pq*2+" pedazos).";
+el("ppTxt").textContent=lq+" longanizas = "+lq+" choripanes → necesitan "+Math.ceil(lq/4)+" marraquetas. Estás llevando "+pq+" marraquetas ("+pq*4+" pedazos).";
 el("cuota").textContent=$(Math.ceil(tot/n/100)*100);
 el("sub").textContent=tot>0?"Total de la compra "+$(tot):"No hay productos";
 el("tL").textContent="Todo en Líder: "+$(tL);
