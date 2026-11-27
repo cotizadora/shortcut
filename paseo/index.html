@@ -17,57 +17,48 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f1ec;color:#222}
-.top{position:sticky;top:0;z-index:20;background:#7a1f12;color:#fff;padding:8px 10px 8px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
-.titulo{font-size:.78rem;text-align:center;opacity:.9}
-.fila{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.top{position:sticky;top:0;z-index:20;background:#7a1f12;color:#fff;padding:8px 10px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.titulo{font-size:.75rem;text-align:center;opacity:.9}
+.fila{display:flex;align-items:center;gap:8px;margin-top:4px}
 .cuota{flex:1;text-align:center}
-.cuota .lbl{font-size:.75rem;opacity:.9}
-.cuota .val{font-size:2rem;font-weight:bold;line-height:1.1;color:#ffd54f}
-.cuota .sub{font-size:.72rem;opacity:.9}
+.cuota .lbl{font-size:.75rem}
+.cuota .val{font-size:2.1rem;font-weight:bold;line-height:1.05;color:#ffd54f}
+.cuota .sub{font-size:.7rem;opacity:.95}
 .gente{text-align:center}
 .gente .lbl{font-size:.72rem}
-.ctr{display:flex;align-items:center;gap:6px;margin-top:2px}
-.ctr button{width:40px;height:40px;border-radius:50%;border:none;background:#ffd54f;color:#7a1f12;font-size:1.5rem;font-weight:bold}
-.ctr span{font-size:1.5rem;font-weight:bold;min-width:30px;text-align:center}
-.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
-.nav a{background:#fff;color:#7a1f12;text-decoration:none;text-align:center;font-weight:bold;font-size:.78rem;padding:7px 2px;border-radius:6px}
-main{padding:10px;max-width:640px;margin:0 auto}
-.sec{scroll-margin-top:170px}
-h2{color:#7a1f12;font-size:1.05rem;margin:14px 4px 8px}
-.ayuda{font-size:.85rem;background:#fff;border-radius:10px;padding:10px 12px;line-height:1.45}
-.card{background:#fff;border-radius:12px;margin-bottom:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.1)}
-.card.off{opacity:.45}
-.cab{display:flex;gap:10px;padding:10px;align-items:center}
-.foto{width:78px;height:78px;flex:0 0 78px;border-radius:8px;background:#f0e6dc;object-fit:contain;display:flex;align-items:center;justify-content:center;font-size:2.2rem}
-.info{flex:1}
-.info b{display:block;font-size:.95rem}
-.info .cant{font-size:.8rem;color:#555;margin-top:2px}
-.sw{border:none;border-radius:20px;padding:8px 10px;font-weight:bold;font-size:.78rem;min-width:78px}
-.sw.si{background:#2e7d32;color:#fff}
-.sw.no{background:#ccc;color:#333}
-.par{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #eee}
-.tienda{padding:8px;text-align:center;font-size:.8rem}
-.tienda+.tienda{border-left:1px solid #eee}
-.tienda .nom{font-weight:bold}
-.tienda .pr{font-size:1.15rem;font-weight:bold;margin:2px 0}
-.tienda .uni{font-size:.7rem;color:#666}
-.tienda a{display:inline-block;margin-top:5px;font-size:.75rem;color:#fff;background:#0b57d0;padding:5px 8px;border-radius:6px;text-decoration:none}
-.tienda.gana{background:#e8f5e9}
-.tienda.gana .pr{color:#2e7d32}
-.badge{font-size:.68rem;color:#2e7d32;font-weight:bold}
-.tot{background:#fff;border-radius:12px;padding:12px;font-size:.9rem}
-.tot div{display:flex;justify-content:space-between;padding:4px 0}
-.tot .big{font-weight:bold;font-size:1rem;border-top:1px solid #ddd;margin-top:4px;padding-top:8px}
-table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;font-size:.82rem}
-td{border-bottom:1px solid #eee;padding:7px 8px;vertical-align:top}
-td:first-child{font-weight:bold;white-space:nowrap}
-.volver{display:block;text-align:right;font-size:.8rem;margin:8px 4px 0;color:#7a1f12;font-weight:bold}
-.nota{font-size:.75rem;color:#555;margin:6px 4px}
+.ctr{display:flex;align-items:center;gap:4px}
+.ctr button{width:38px;height:38px;border-radius:50%;border:none;font-size:1.4rem;font-weight:bold;line-height:1}
+.top .ctr button{background:#ffd54f;color:#7a1f12}
+.top .ctr span{font-size:1.5rem;font-weight:bold;min-width:30px;text-align:center}
+.tiendas{display:flex;justify-content:center;gap:14px;font-size:.72rem;margin-top:5px;opacity:.95}
+main{padding:8px;max-width:620px;margin:0 auto}
+.ayuda{font-size:.78rem;color:#444;text-align:center;margin:4px 0 8px}
+.item{background:#fff;border-radius:12px;margin-bottom:8px;padding:8px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.item.off{opacity:.45}
+.l1{display:flex;align-items:center;gap:8px}
+.foto{width:56px;height:56px;flex:0 0 56px;border-radius:8px;background:#f0e6dc;object-fit:contain;display:flex;align-items:center;justify-content:center;font-size:1.8rem}
+.nom{flex:1;font-weight:bold;font-size:.9rem;line-height:1.2}
+.nom small{display:block;font-weight:normal;color:#666;font-size:.72rem;margin-top:2px}
+.chk{width:34px;height:34px;border-radius:8px;border:2px solid #2e7d32;background:#2e7d32;color:#fff;font-size:1.1rem;font-weight:bold}
+.item.off .chk{background:#fff;color:#999;border-color:#bbb}
+.l2{display:flex;align-items:center;gap:8px;margin-top:6px}
+.l2 .ctr button{background:#7a1f12;color:#fff;width:36px;height:36px}
+.l2 .ctr span{min-width:64px;text-align:center;font-weight:bold;font-size:.9rem}
+.precios{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.p{border-radius:8px;padding:4px;text-align:center;font-size:.7rem;background:#f6f6f6;text-decoration:none;color:#222;display:block}
+.p b{display:block;font-size:.95rem}
+.p u{color:#0b57d0}
+.p.gana{background:#e8f5e9;outline:2px solid #2e7d32}
+.p.gana b{color:#2e7d32}
+details{background:#fff;border-radius:12px;padding:10px;margin-top:10px;font-size:.82rem}
+summary{font-weight:bold;color:#7a1f12}
+details p{margin:6px 0}
+.nota{font-size:.72rem;color:#555;margin:8px 4px 20px;line-height:1.4}
 </style>
 </head>
-<body id="arriba">
+<body>
 
 <div class="top">
 <div class="titulo">🥩 Paseo de curso Claro/Conectados · Viernes 4 de diciembre</div>
@@ -86,154 +77,115 @@ td:first-child{font-weight:bold;white-space:nowrap}
 </div>
 </div>
 </div>
-<div class="nav">
-<a href="#productos">🛒 Productos</a>
-<a href="#total">💰 Total</a>
-<a href="#donaciones">🎁 Quién lleva qué</a>
-</div>
+<div class="tiendas"><span id="tL"></span><span id="tJ"></span></div>
 </div>
 
 <main>
-
-<div class="ayuda" style="margin-top:10px">
-👉 <b>Cómo se usa:</b> con <b>+</b> y <b>−</b> sumas o quitas personas (por ejemplo, si alguien lleva a su pareja). Con el botón verde de cada producto lo pones o lo quitas. La cuota de arriba cambia sola.<br>
-Las cantidades siguen el plan del grupo: 2 choripanes por persona y 5 kg de carne cada 16 personas.
-</div>
-
-<h2 id="productos" class="sec">🛒 Productos: Líder vs Jumbo</h2>
-<p class="nota">En verde, dónde sale más barato. Toca "Ver precio" para comprobarlo en la página del supermercado.</p>
+<p class="ayuda">Toca <b>+</b> o <b>−</b> para cambiar personas o cantidades. Toca <b>✔</b> para quitar o poner un producto. Toca un precio para verlo en el supermercado.</p>
 <div id="lista"></div>
 
-<h2 id="total" class="sec">💰 Total</h2>
-<div class="tot">
-<div><span>Total en Líder</span><b id="tL"></b></div>
-<div><span>Total en Jumbo</span><b id="tJ"></b></div>
-<div class="big"><span id="tLbl">Cuota</span><span id="tCuota"></span></div>
-</div>
-<p class="nota">La cuota se redondea hacia arriba a la centena, para que la plata alcance. La carne se vende en piezas, así que el total final depende del peso. Las bebidas ya van donadas y no están en la cuenta. Precios revisados el 26/11/2026: las ofertas pueden cambiar.</p>
-<a class="volver" href="#arriba">↑ Volver arriba</a>
+<details>
+<summary>🎁 Quién lleva qué (donaciones)</summary>
+<p><b>Karina:</b> tomate con cebolla · <b>Beto:</b> verduras para asar · <b>Sebastián:</b> 2 bebidas 3 lts · <b>Saray:</b> postre y 5 bolsas de basura · <b>Jennifer:</b> 2 kg choclo con mayo y 1 bebida 3 lts · <b>Carolina:</b> ensalada de apio, snacks y 1 bebida 3 lts · <b>Constanza:</b> 2 bebidas 3 lts · <b>Carla:</b> papas mayo y 1 mayonesa · <b>Víctor:</b> pebre y música · <b>Patricia:</b> snacks · <b>Elizabeth:</b> galletas, 2 queso Philadelphia, salsa de soja · <b>Eduardo:</b> snacks · <b>Sole:</b> papas mayo y 1 mayonesa · <b>Martín:</b> snacks · <b>Cristopher:</b> Nova, servilletas y 1 bebida 3 lts</p>
+<p>Cada uno lleva su servicio y su plato.</p>
+</details>
 
-<h2 id="donaciones" class="sec">🎁 Quién lleva qué</h2>
-<table>
-<tr><td>Karina</td><td>Tomate con cebolla</td></tr>
-<tr><td>Beto</td><td>Verduras para asar</td></tr>
-<tr><td>Sebastián</td><td>2 bebidas de 3 lts</td></tr>
-<tr><td>Saray</td><td>Postre y 5 bolsas de basura</td></tr>
-<tr><td>Jennifer</td><td>2 kg choclo con mayo y 1 bebida de 3 lts</td></tr>
-<tr><td>Carolina</td><td>Ensalada de apio, snacks y 1 bebida de 3 lts</td></tr>
-<tr><td>Constanza</td><td>2 bebidas de 3 lts</td></tr>
-<tr><td>Carla</td><td>Papas mayo y 1 mayonesa</td></tr>
-<tr><td>Víctor</td><td>Pebre y sistema de música</td></tr>
-<tr><td>Patricia</td><td>Snacks</td></tr>
-<tr><td>Elizabeth</td><td>Galletas, 2 queso Philadelphia, salsa de soja</td></tr>
-<tr><td>Eduardo</td><td>Snacks</td></tr>
-<tr><td>Sole</td><td>Papas mayo y 1 mayonesa</td></tr>
-<tr><td>Martín</td><td>Snacks</td></tr>
-<tr><td>Cristopher</td><td>Nova, servilletas y 1 bebida de 3 lts</td></tr>
-</table>
-<p class="nota">Cada uno lleva su servicio y su plato.</p>
-<a class="volver" href="#arriba">↑ Volver arriba</a>
-
+<p class="nota">Las cantidades parten del plan del grupo: 2 choripanes por persona y 5 kg de carne cada 16 personas. Al sumar o quitar personas se ajustan solas, y lo que cambies a mano se mantiene. La cuota se redondea hacia arriba a la centena y se calcula con el supermercado más barato. La carne se vende en piezas, así que el total final depende del peso. Las bebidas ya van donadas. Precios revisados el 26/11/2026; las ofertas pueden cambiar.</p>
 </main>
 
 <script>
-var IMG="https://i5.walmartimages.cl/asr/";
-var Q="?odnHeight=300&odnWidth=300&odnBg=FFFFFF";
+var IMG="https://i5.walmartimages.cl/asr/",Q="?odnHeight=200&odnWidth=200&odnBg=FFFFFF";
+function kg(q){return q.toFixed(1).replace(".",",")+" kg";}
 var P=[
-{id:"vetado",nom:"Lomo vetado",emo:"🥩",on:true,grupo:"carne",
- img:IMG+"d529f529-d976-4558-9bab-38cb62a08e72.f302e9806d864a9ae8abd972381b5c22.jpeg"+Q,
- cant:function(n){return (n*5/16)},txt:function(q){return q.toFixed(1).replace(".",",")+" kg"},
- L:{pu:15190,u:"$15.190 el kilo (oferta)",url:"https://www.lider.cl/ip/Carne-de-Vacuno-Lomo-Vetado-1-4-kg/00360857369000",c:function(q){return Math.round(q*15190)}},
- J:{pu:19990,u:"$19.990 el kilo",url:"https://www.jumbo.cl/lomo-vetado-cat-v-40/p",c:function(q){return Math.round(q*19990)}}},
-{id:"paleta",nom:"Punta paleta (en vez del vetado)",emo:"🥩",on:false,grupo:"carne",
- img:IMG+"027e2743-cfa3-47d2-a511-2028d3517430.d2f060ef04e59b42ab8752f2bd400290.jpeg"+Q,
- cant:function(n){return (n*5/16)},txt:function(q){return q.toFixed(1).replace(".",",")+" kg"},
- L:{u:"$11.390 el kilo",url:"https://www.lider.cl/ip/Carne-de-Vacuno-Punta-de-Paleta-2-2-kg/00360116138000",c:function(q){return Math.round(q*11390)}},
- J:{u:"$11.790 el kilo",url:"https://www.jumbo.cl/punta-paleta-cat-v/p",c:function(q){return Math.round(q*11790)}}},
-{id:"longa",nom:"Longanizas",emo:"🌭",on:true,
- img:IMG+"6b6754d7-e796-4fd6-8759-64baff6391d6.45ec70eb3fdbccb365bd0cd2ade5b585.jpeg"+Q,
- cant:function(n){return n*2},txt:function(q){return q+" longanizas (2 por persona)"},
- L:{u:"$3.790 paquete de 10",url:"https://www.lider.cl/ip/Longanizas-Tradicionales-10-Un-0-8-kg/00780190701446",c:function(q){return Math.ceil(q/10)*3790}},
- J:{u:"$4.990 paquete de 4",url:"https://www.jumbo.cl/longaniza-angus-la-preferida-500-g-4-unidades/p",c:function(q){return Math.ceil(q/4)*4990}}},
-{id:"pan",nom:"Marraquetas",emo:"🥖",on:true,
- img:IMG+"d9573ef4-075c-4232-9d6e-51f5f9c9113d.12542c32db85fdc4ebc9cacb115f2e9e.jpeg"+Q,
- cant:function(n){return Math.ceil(n*20/16)},txt:function(q){return q+" marraquetas"},
- L:{u:"$230 cada una",url:"https://www.lider.cl/ip/Pan-Marraqueta-Unidad/00228610000000",c:function(q){return q*230}},
- J:{u:"$2.090 el kilo (aprox. igual)",url:"https://www.jumbo.cl/marraqueta-grande-jumbo-v2-kg/p",c:function(q){return q*230}}},
-{id:"carbon",nom:"Carbón 2,5 kg",emo:"🔥",on:true,
- img:IMG+"16c741da-8f76-4120-a547-cf528a2e42b6.17f7475d6a2a6ab09eef392175d4bc13.jpeg"+Q,
- cant:function(n){return Math.ceil(n/16)},txt:function(q){return q+(q>1?" bolsas":" bolsa")},
- L:{u:"$3.690 la bolsa",url:"https://www.lider.cl/ip/Carb-n-Tradicional/00040000727888",c:function(q){return q*3690}},
- J:{u:"$3.990 la bolsa",url:"https://www.jumbo.cl/carbon-tradicional-2-5-kg-beef-maker-1898800/p",c:function(q){return q*3990}}},
-{id:"agua",nom:"Agua mineral 1,6 L",emo:"💧",on:true,
- img:IMG+"f9b48c2a-b15a-43ed-b122-6499a9d9881f.a896b211bd785cf7ed36a1dac98134cb.jpeg"+Q,
- cant:function(n){return Math.ceil(n/16)},txt:function(q){return q+(q>1?" botellas":" botella")},
+{nom:"Lomo vetado",emo:"🥩",on:true,g:"carne",paso:0.5,
+ img:"d529f529-d976-4558-9bab-38cb62a08e72.f302e9806d864a9ae8abd972381b5c22.jpeg",
+ auto:function(n){return Math.round(n*5/16*2)/2},txt:kg,
+ L:{u:"$15.190/kg",url:"https://www.lider.cl/ip/Carne-de-Vacuno-Lomo-Vetado-1-4-kg/00360857369000",c:function(q){return q*15190}},
+ J:{u:"$19.990/kg",url:"https://www.jumbo.cl/lomo-vetado-cat-v-40/p",c:function(q){return q*19990}}},
+{nom:"Punta paleta",sub:"Más barata que el vetado",emo:"🥩",on:false,g:"carne",paso:0.5,
+ img:"027e2743-cfa3-47d2-a511-2028d3517430.d2f060ef04e59b42ab8752f2bd400290.jpeg",
+ auto:function(n){return Math.round(n*5/16*2)/2},txt:kg,
+ L:{u:"$11.390/kg",url:"https://www.lider.cl/ip/Carne-de-Vacuno-Punta-de-Paleta-2-2-kg/00360116138000",c:function(q){return q*11390}},
+ J:{u:"$11.790/kg",url:"https://www.jumbo.cl/punta-paleta-cat-v/p",c:function(q){return q*11790}}},
+{nom:"Longanizas",emo:"🌭",on:true,paso:2,
+ img:"6b6754d7-e796-4fd6-8759-64baff6391d6.45ec70eb3fdbccb365bd0cd2ade5b585.jpeg",
+ auto:function(n){return n*2},txt:function(q){return q+" un."},
+ L:{u:"paq. 10 a $3.790",url:"https://www.lider.cl/ip/Longanizas-Tradicionales-10-Un-0-8-kg/00780190701446",c:function(q){return Math.ceil(q/10)*3790}},
+ J:{u:"paq. 4 a $4.990",url:"https://www.jumbo.cl/longaniza-angus-la-preferida-500-g-4-unidades/p",c:function(q){return Math.ceil(q/4)*4990}}},
+{nom:"Marraquetas",emo:"🥖",on:true,paso:1,
+ img:"d9573ef4-075c-4232-9d6e-51f5f9c9113d.12542c32db85fdc4ebc9cacb115f2e9e.jpeg",
+ auto:function(n){return Math.ceil(n*20/16)},txt:function(q){return q+" un."},
+ L:{u:"$230 c/u",url:"https://www.lider.cl/ip/Pan-Marraqueta-Unidad/00228610000000",c:function(q){return q*230}},
+ J:{u:"$2.090/kg aprox.",url:"https://www.jumbo.cl/marraqueta-grande-jumbo-v2-kg/p",c:function(q){return q*230}}},
+{nom:"Carbón 2,5 kg",emo:"🔥",on:true,paso:1,
+ img:"16c741da-8f76-4120-a547-cf528a2e42b6.17f7475d6a2a6ab09eef392175d4bc13.jpeg",
+ auto:function(n){return Math.ceil(n/16)},txt:function(q){return q+(q==1?" bolsa":" bolsas")},
+ L:{u:"$3.690 c/u",url:"https://www.lider.cl/ip/Carb-n-Tradicional/00040000727888",c:function(q){return q*3690}},
+ J:{u:"$3.990 c/u",url:"https://www.jumbo.cl/carbon-tradicional-2-5-kg-beef-maker-1898800/p",c:function(q){return q*3990}}},
+{nom:"Agua mineral 1,6 L",emo:"💧",on:true,paso:1,
+ img:"f9b48c2a-b15a-43ed-b122-6499a9d9881f.a896b211bd785cf7ed36a1dac98134cb.jpeg",
+ auto:function(n){return Math.ceil(n/16)},txt:function(q){return q+(q==1?" botella":" botellas")},
  L:{u:"$1.090 c/u",url:"https://www.lider.cl/ip/Agua-Mineral-Strong-Botella-1-6-L/00780162001074",c:function(q){return q*1090}},
  J:{u:"$1.090 c/u",url:"https://www.jumbo.cl/agua-mineral-sin-gas-cachantun-16-l-botella-desechable/p",c:function(q){return q*1090}}},
-{id:"vino",nom:"Vino Santa Helena (opcional)",emo:"🍷",on:false,
- img:IMG+"df60bb41-557f-4230-bb72-6db5f01f6d2a.36c913a0f5d2e1587c649c09459159df.jpeg"+Q,
- cant:function(n){return Math.ceil(n/4)},txt:function(q){return q+" cajas (1 cada 4 personas)"},
- L:{u:"$4.490 caja de 2 L",url:"https://www.lider.cl/ip/Vino-Tinto-Caja-2-L/00780430012391",c:function(q){return q*4490}},
- J:{u:"$3.950 caja de 1,5 L",url:"https://www.jumbo.cl/vino-vina-santa-helena-tinto-1-5-l/p",c:function(q){return q*3950}}},
-{id:"cerveza",nom:"Cerveza Cristal 350 cc (opcional)",emo:"🍺",on:false,
- img:IMG+"8b93b9b0-c453-4dbb-9da5-3db4ac2ce650.57f0d522f6d3f6dcf59195ed41966661.jpeg"+Q,
- cant:function(n){return Math.ceil(n*3/16)},txt:function(q){return q+(q>1?" packs":" pack")+" de 12 latas"},
- L:{u:"$6.690 pack de 12",url:"https://www.lider.cl/ip/Cerveza-Lager-Latas-Pack-12-Latas-350-ml-c-u/00780210000058",c:function(q){return q*6690}},
- J:{u:"$6.990 pack de 12",url:"https://www.jumbo.cl/pack-12-unidades-cerveza-cristal-lager-4-6g-350-cc-1964131-pak/p",c:function(q){return q*6990}}}
+{nom:"Vino Santa Helena",sub:"Opcional · Líder caja 2 L, Jumbo caja 1,5 L",emo:"🍷",on:false,paso:1,
+ img:"df60bb41-557f-4230-bb72-6db5f01f6d2a.36c913a0f5d2e1587c649c09459159df.jpeg",
+ auto:function(n){return Math.ceil(n/4)},txt:function(q){return q+(q==1?" caja":" cajas")},
+ L:{u:"$4.490 c/u",url:"https://www.lider.cl/ip/Vino-Tinto-Caja-2-L/00780430012391",c:function(q){return q*4490}},
+ J:{u:"$3.950 c/u",url:"https://www.jumbo.cl/vino-vina-santa-helena-tinto-1-5-l/p",c:function(q){return q*3950}}},
+{nom:"Cerveza Cristal",sub:"Opcional · pack de 12 latas 350 cc",emo:"🍺",on:false,paso:1,
+ img:"8b93b9b0-c453-4dbb-9da5-3db4ac2ce650.57f0d522f6d3f6dcf59195ed41966661.jpeg",
+ auto:function(n){return Math.ceil(n*3/16)},txt:function(q){return q+(q==1?" pack":" packs")},
+ L:{u:"$6.690 c/u",url:"https://www.lider.cl/ip/Cerveza-Lager-Latas-Pack-12-Latas-350-ml-c-u/00780210000058",c:function(q){return q*6690}},
+ J:{u:"$6.990 c/u",url:"https://www.jumbo.cl/pack-12-unidades-cerveza-cristal-lager-4-6g-350-cc-1964131-pak/p",c:function(q){return q*6990}}}
 ];
 var n=15;
+P.forEach(function(p){p.adj=0;});
 function $(s){return "$"+Math.round(s).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");}
+function cant(p){return Math.max(0,p.auto(n)+p.adj);}
+function el(id){return document.getElementById(id);}
+function activar(p){p.on=true;if(p.g)P.forEach(function(o){if(o!==p&&o.g===p.g)o.on=false;});if(cant(p)<=0)p.adj=0;}
 function armar(){
 var h="";
 P.forEach(function(p,i){
-h+='<div class="card" id="c'+i+'"><div class="cab">'+
-'<img class="foto" src="'+p.img+'" alt="'+p.nom+'" loading="lazy" onerror="this.outerHTML=\'<div class=foto>'+p.emo+'</div>\'">'+
-'<div class="info"><b>'+p.emo+' '+p.nom+'</b><div class="cant" id="q'+i+'"></div></div>'+
-'<button class="sw" id="s'+i+'"></button></div>'+
-'<div class="par">'+
-'<div class="tienda" id="L'+i+'"><div class="nom">Líder</div><div class="pr" id="pL'+i+'"></div><div class="uni">'+p.L.u+'</div><div class="badge" id="bL'+i+'"></div><a href="'+p.L.url+'" target="_blank" rel="noopener">Ver precio en Líder ➜</a></div>'+
-'<div class="tienda" id="J'+i+'"><div class="nom">Jumbo</div><div class="pr" id="pJ'+i+'"></div><div class="uni">'+p.J.u+'</div><div class="badge" id="bJ'+i+'"></div><a href="'+p.J.url+'" target="_blank" rel="noopener">Ver precio en Jumbo ➜</a></div>'+
-'</div></div>';
+h+='<div class="item" id="c'+i+'">'+
+'<div class="l1"><img class="foto" src="'+IMG+p.img+Q+'" alt="" onerror="this.outerHTML=\'<div class=foto>'+p.emo+'</div>\'">'+
+'<div class="nom">'+p.emo+' '+p.nom+(p.sub?'<small>'+p.sub+'</small>':'')+'</div>'+
+'<button class="chk" id="k'+i+'" aria-label="Incluir o quitar">✔</button></div>'+
+'<div class="l2"><div class="ctr"><button id="m'+i+'" aria-label="Menos">−</button><span id="q'+i+'"></span><button id="p'+i+'" aria-label="Más">+</button></div>'+
+'<div class="precios">'+
+'<a class="p" id="L'+i+'" href="'+p.L.url+'" target="_blank" rel="noopener">Líder<b id="pL'+i+'"></b>'+p.L.u+'<br><u>ver precio</u></a>'+
+'<a class="p" id="J'+i+'" href="'+p.J.url+'" target="_blank" rel="noopener">Jumbo<b id="pJ'+i+'"></b>'+p.J.u+'<br><u>ver precio</u></a>'+
+'</div></div></div>';
 });
-document.getElementById("lista").innerHTML=h;
+el("lista").innerHTML=h;
 P.forEach(function(p,i){
-document.getElementById("s"+i).onclick=function(){
-p.on=!p.on;
-if(p.on&&p.grupo){P.forEach(function(o){if(o!==p&&o.grupo===p.grupo)o.on=false;});}
-calc();
-};
+el("k"+i).onclick=function(){if(p.on&&cant(p)>0){p.on=false;}else{activar(p);}calc();};
+el("p"+i).onclick=function(){if(!p.on){activar(p);}else{p.adj+=p.paso;}calc();};
+el("m"+i).onclick=function(){if(!p.on)return;p.adj-=p.paso;if(cant(p)<=0){p.adj=-p.auto(n);p.on=false;}calc();};
 });
 }
 function calc(){
-document.getElementById("n").textContent=n;
+el("n").textContent=n;
 var tL=0,tJ=0;
 P.forEach(function(p,i){
-var q=p.cant(n),l=p.L.c(q),j=p.J.c(q);
-document.getElementById("q"+i).textContent="Para "+n+" personas: "+p.txt(q);
-document.getElementById("pL"+i).textContent=$(l);
-document.getElementById("pJ"+i).textContent=$(j);
-var gL=l<j,gJ=j<l;
-document.getElementById("L"+i).className="tienda"+(gL?" gana":"");
-document.getElementById("J"+i).className="tienda"+(gJ?" gana":"");
-document.getElementById("bL"+i).textContent=gL?"✅ Más barato":(l===j?"Igual":"");
-document.getElementById("bJ"+i).textContent=gJ?"✅ Más barato":(l===j?"Igual":"");
-var s=document.getElementById("s"+i);
-s.className="sw "+(p.on?"si":"no");
-s.textContent=p.on?"✔ Incluido":"✖ Quitado";
-document.getElementById("c"+i).className="card"+(p.on?"":" off");
-if(p.on){tL+=l;tJ+=j;}
+var q=cant(p),l=p.L.c(q),j=p.J.c(q),act=p.on&&q>0;
+el("q"+i).textContent=p.txt(q);
+el("pL"+i).textContent=$(l);
+el("pJ"+i).textContent=$(j);
+el("L"+i).className="p"+(act&&l<j?" gana":"");
+el("J"+i).className="p"+(act&&j<l?" gana":"");
+el("c"+i).className="item"+(act?"":" off");
+el("k"+i).textContent=act?"✔":"";
+if(act){tL+=l;tJ+=j;}
 });
-var bar=tL<=tJ?"Líder":"Jumbo",tot=Math.min(tL,tJ),otro=Math.max(tL,tJ);
-var c=n>0?Math.ceil(tot/n/100)*100:0;
-document.getElementById("cuota").textContent=$(c);
-document.getElementById("sub").textContent=tot>0?("Total "+$(tot)+" comprando en "+bar):"No hay productos incluidos";
-document.getElementById("tL").textContent=$(tL);
-document.getElementById("tJ").textContent=$(tJ);
-document.getElementById("tLbl").textContent="Cuota comprando en "+bar;
-document.getElementById("tCuota").textContent=$(c);
+var tienda=tL<=tJ?"Líder":"Jumbo",tot=Math.min(tL,tJ);
+el("cuota").textContent=$(Math.ceil(tot/n/100)*100);
+el("sub").textContent=tot>0?"Total "+$(tot)+" comprando en "+tienda:"No hay productos";
+el("tL").textContent="Líder: "+$(tL);
+el("tJ").textContent="Jumbo: "+$(tJ);
 }
-document.getElementById("mas").onclick=function(){if(n<80){n++;calc();}};
-document.getElementById("menos").onclick=function(){if(n>1){n--;calc();}};
+el("mas").onclick=function(){if(n<80){n++;calc();}};
+el("menos").onclick=function(){if(n>1){n--;calc();}};
 armar();calc();
 </script>
 </body>
