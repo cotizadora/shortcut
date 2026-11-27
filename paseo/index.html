@@ -37,6 +37,9 @@ main{padding:8px;max-width:620px;margin:0 auto}
 .ayuda{font-size:.78rem;color:#444;text-align:center;margin:4px 0 8px}
 .item{background:#fff;border-radius:12px;margin-bottom:8px;padding:8px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .item.off{opacity:.45}
+.item.opc{border:2px dashed #c9a227;background:#fffdf3}
+.sep{margin:16px 0 8px;padding:10px;border-radius:10px;background:#c9a227;color:#fff;font-weight:bold;text-align:center;font-size:1rem}
+.sep small{display:block;font-weight:normal;font-size:.75rem;margin-top:2px}
 .l1{display:flex;align-items:center;gap:8px}
 .foto{width:56px;height:56px;flex:0 0 56px;border-radius:8px;background:#f0e6dc;object-fit:contain;display:flex;align-items:center;justify-content:center;font-size:1.8rem}
 .nom{flex:1;font-weight:bold;font-size:.9rem;line-height:1.2}
@@ -134,22 +137,58 @@ var P=[
  auto:function(n){return Math.ceil(n/16)},txt:function(q){return q+(q==1?" bolsa":" bolsas")},
  L:{u:"$3.690 c/u",url:"https://www.lider.cl/ip/Carb-n-Tradicional/00040000727888",c:function(q){return q*3690}},
  J:{u:"$3.990 c/u",url:"https://www.jumbo.cl/carbon-tradicional-2-5-kg-beef-maker-1898800/p",c:function(q){return q*3990}}},
-{nom:"Agua mineral 1,6 L",sub:"Opcional · no estaba en el presupuesto",emo:"💧",on:false,paso:1,
+{opt:1,nom:"Agua mineral 1,6 L",sub:"No estaba en el presupuesto",emo:"💧",on:false,paso:1,
  img:"f9b48c2a-b15a-43ed-b122-6499a9d9881f.a896b211bd785cf7ed36a1dac98134cb.jpeg",
  auto:function(n){return Math.ceil(n/16)},txt:function(q){return q+(q==1?" botella":" botellas")},
  L:{u:"$1.090 c/u",url:"https://www.lider.cl/ip/Agua-Mineral-Strong-Botella-1-6-L/00780162001074",c:function(q){return q*1090}},
  J:{u:"$1.090 c/u",url:"https://www.jumbo.cl/agua-mineral-sin-gas-cachantun-16-l-botella-desechable/p",c:function(q){return q*1090}}},
-{nom:"Vino Santa Helena",sub:"Opcional · Líder caja 2 L, Jumbo caja 1,5 L",emo:"🍷",on:false,paso:1,
+{opt:1,nom:"Vino Santa Helena",sub:"Líder caja 2 L, Jumbo caja 1,5 L",emo:"🍷",on:false,paso:1,
  img:"df60bb41-557f-4230-bb72-6db5f01f6d2a.36c913a0f5d2e1587c649c09459159df.jpeg",
  auto:function(n){return Math.ceil(n/4)},txt:function(q){return q+(q==1?" caja":" cajas")},
  L:{u:"$4.490 c/u",url:"https://www.lider.cl/ip/Vino-Tinto-Caja-2-L/00780430012391",c:function(q){return q*4490}},
  J:{u:"$3.950 c/u",url:"https://www.jumbo.cl/vino-vina-santa-helena-tinto-1-5-l/p",c:function(q){return q*3950}}},
-{nom:"Cerveza Cristal",sub:"Opcional · pack de 12 latas 350 cc",emo:"🍺",on:false,paso:1,
+{opt:1,nom:"Cerveza Cristal",sub:"Pack de 12 latas 350 cc",emo:"🍺",on:false,paso:1,
  img:"8b93b9b0-c453-4dbb-9da5-3db4ac2ce650.57f0d522f6d3f6dcf59195ed41966661.jpeg",
  auto:function(n){return Math.ceil(n*3/16)},txt:function(q){return q+(q==1?" pack":" packs")},
  L:{u:"$6.690 c/u",url:"https://www.lider.cl/ip/Cerveza-Lager-Latas-Pack-12-Latas-350-ml-c-u/00780210000058",c:function(q){return q*6690}},
- J:{u:"$6.990 c/u",url:"https://www.jumbo.cl/pack-12-unidades-cerveza-cristal-lager-4-6g-350-cc-1964131-pak/p",c:function(q){return q*6990}}}
+ J:{u:"$6.990 c/u",url:"https://www.jumbo.cl/pack-12-unidades-cerveza-cristal-lager-4-6g-350-cc-1964131-pak/p",c:function(q){return q*6990}}},
+{opt:1,nom:"Lemon Stone",sub:"Pack de 6 latas · en Jumbo lleva 2 packs por $9.490",emo:"🍋",on:false,paso:1,
+ img:"915df6cb-fa24-4978-910d-bacb2cfb84ae.419d98cb54412f33a2ed2f1796497906.jpeg",
+ auto:function(){return 1},txt:function(q){return q+" pack"},
+ L:{u:"$4.890 c/u",url:"https://www.lider.cl/ip/Cerveza-Lim-n-2-5-Pack-6-Lata/00780210010609",c:function(q){return q*4890}},
+ J:{u:"$6.590 c/u",url:"https://www.jumbo.cl/pack-6-unidades-cerveza-stones-limon-fruit-beer-2-5g-350-cc-263481-pak/p",c:function(q){return q*6590}}},
+{opt:1,nom:"Coca-Cola 3 L",sub:"Botella desechable",emo:"🥤",on:false,paso:1,
+ img:"1e93c47d-e459-406d-bac5-99cca6f28c2c.ed48503e91c4097b97e5b3725d27922b.jpeg",
+ auto:function(){return 1},txt:function(q){return q+" un."},
+ L:{u:"$6.750 c/u",url:"https://www.lider.cl/ip/Bebida-Coca-Cola-Original-Botella-Desechable-3-L/00780161035100",c:function(q){return q*6750}},
+ J:{u:"$3.450 c/u",url:"https://www.jumbo.cl/bebida-coca-cola-3-l-botella-desechable/p",c:function(q){return q*3450}}},
+{opt:1,nom:"Sprite 3 L",sub:"Botella desechable",emo:"🥤",on:false,paso:1,
+ img:"7d4bdd91-5898-4211-9977-e117ed13a766.dc4684ee427909bb8622d4a433b38bf8.jpeg",
+ auto:function(){return 1},txt:function(q){return q+" un."},
+ L:{u:"$3.490 c/u",url:"https://www.lider.cl/ip/Bebida-Sprite-Original-Botella-Desechable-3-L/00780161000565",c:function(q){return q*3490}},
+ J:{u:"$3.350 c/u",url:"https://www.jumbo.cl/bebida-sprite-3-l-botella-desechable/p",c:function(q){return q*3350}}},
+{opt:1,nom:"Fanta 3 L",sub:"Líder: retornable, hay que llevar envase · Jumbo: desechable",emo:"🥤",on:false,paso:1,
+ img:"e6509da3-3b2e-44d5-bd35-a3d44387cce3.59d7225e18b234774d529813a01e9ad1.jpeg",
+ auto:function(){return 1},txt:function(q){return q+" un."},
+ L:{u:"$2.090 c/u",url:"https://www.lider.cl/ip/Bebida-Fanta-Original-Botella-Retornable-3-L/00780161000333",c:function(q){return q*2090}},
+ J:{u:"$3.350 c/u",url:"https://www.jumbo.cl/beb-fanta-pet-3l-2020045/p",c:function(q){return q*3350}}},
+{opt:1,nom:"Aceitunas Huasco",sub:"Bolsa de 200 g",emo:"🫒",on:false,paso:1,
+ img:"9ba820f1-9351-41b7-8293-4767ae119ee4.752efecf861aba340d17a4bd5b60cc52.jpeg",
+ auto:function(){return 1},txt:function(q){return q+" bolsa"},
+ L:{u:"$1.890 c/u",url:"https://www.lider.cl/ip/Aceitunas-Huasco-Bolsa-200-g/00780235112120",c:function(q){return q*1890}},
+ J:{u:"$1.590 c/u",url:"https://www.jumbo.cl/aceituna-huasco-200-g-cuisine-and-co-1783616/p",c:function(q){return q*1590}}},
+{opt:1,nom:"Doritos queso",sub:"Bolsa de 200 g",emo:"🌮",on:false,paso:1,
+ img:"a2e105ee-670e-45ab-9b76-2f3569631101.4c8447a24043154bd1570031e46d7948.jpeg",
+ auto:function(){return 1},txt:function(q){return q+" bolsa"},
+ L:{u:"$2.250 c/u",url:"https://www.lider.cl/ip/Tortilla-de-Ma-z-Sabor-Queso-200-g/00780200002016",c:function(q){return q*2250}},
+ J:{u:"$2.290 c/u",url:"https://www.jumbo.cl/doritos-queso-200-gr-1949961/p",c:function(q){return q*2290}}},
+{opt:1,nom:"Papas fritas corte americano",sub:"Líder: bolsa 350 g · Jumbo: Lay's 300 g",emo:"🥔",on:false,paso:1,
+ img:"51aecf0f-8942-4794-8f17-01645b096ac6.8b3ba019e342087585657f5d9ea5e91b.jpeg",
+ auto:function(){return 1},txt:function(q){return q+" bolsa"},
+ L:{u:"$2.450 c/u",url:"https://www.lider.cl/ip/Papas-Fritas-Corte-Americano-350-g/00780242000919",c:function(q){return q*2450}},
+ J:{u:"$2.394 c/u",url:"https://www.jumbo.cl/lays-ta-350-gr-1949959/p",c:function(q){return q*2394}}}
 ];
+P=P.filter(function(p){return !p.opt}).concat(P.filter(function(p){return p.opt}));
 var n=15,modo="B";
 P.forEach(function(p){p.adj=0;});
 function $(s){return "$"+Math.round(s).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");}
@@ -159,7 +198,8 @@ function activar(p){p.on=true;if(cant(p)<=0)p.adj=0;}
 function armar(){
 var h="";
 P.forEach(function(p,i){
-h+='<div class="item" id="c'+i+'">'+
+if(p.opt&&!(i>0&&P[i-1].opt))h+='<div class="sep">➕ OPCIONALES<small>Vienen apagados. Toca ✔ o + para sumarlos a la cuota.</small></div>';
+h+='<div class="item'+(p.opt?' opc':'')+'" id="c'+i+'">'+
 '<div class="l1"><img class="foto" src="'+IMG+p.img+Q+'" alt="" onerror="this.outerHTML=\'<div class=foto>'+p.emo+'</div>\'">'+
 '<div class="nom">'+p.emo+' '+p.nom+(p.sub?'<small>'+p.sub+'</small>':'')+'</div>'+
 '<button class="chk" id="k'+i+'" aria-label="Incluir o quitar">✔</button></div>'+
@@ -197,7 +237,7 @@ el("nL"+i).textContent=(p.t==="L"?"✔ ":"")+"Líder";
 el("nJ"+i).textContent=(p.t==="J"?"✔ ":"")+"Jumbo";
 el("bL"+i).textContent=l<j?"más barato":"";
 el("bJ"+i).textContent=j<l?"más barato":"";
-el("c"+i).className="item"+(act?"":" off");
+el("c"+i).className="item"+(p.opt?" opc":"")+(act?"":" off");
 el("k"+i).textContent=act?"✔":"";
 if(act){tL+=l;tJ+=j;tot+=(p.t==="J"?j:l);}
 });
