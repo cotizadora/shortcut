@@ -53,6 +53,7 @@ main{padding:8px;max-width:620px;margin:0 auto}
 .p a{display:inline-block;margin-top:2px;color:#0b57d0;font-size:.7rem;padding:2px 4px}
 .p.sel{background:#e8f5e9;border-color:#2e7d32}
 .p.sel .tn{color:#2e7d32}
+.p .pk{display:block;font-weight:bold;font-size:.68rem;color:#7a1f12}
 .p .bar{color:#b26a00;font-weight:bold;font-size:.65rem;display:block}
 .modo{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px}
 .modo button{border:none;border-radius:6px;padding:7px 2px;font-size:.75rem;font-weight:bold;background:#fff;color:#7a1f12}
@@ -96,28 +97,28 @@ details p{margin:6px 0}
 <p>Cada uno lleva su servicio y su plato.</p>
 </details>
 
-<p class="nota">Las cantidades parten del plan del grupo: 2 choripanes por persona y 5 kg de carne cada 16 personas. Al sumar o quitar personas se ajustan solas, y lo que cambies a mano se mantiene. La cuota se redondea hacia arriba a la centena y se calcula con el supermercado que elijas en cada producto. La carne se vende en piezas, así que el total final depende del peso. Las bebidas ya van donadas. Precios revisados el 26/11/2026; las ofertas pueden cambiar.</p>
+<p class="nota">Las cantidades parten del plan del grupo: 2 choripanes por persona y 5 kg de carne cada 16 personas. Al sumar o quitar personas se ajustan solas, y lo que cambies a mano se mantiene. La cuota se redondea hacia arriba a la centena y se calcula con el supermercado que elijas en cada producto. La carne se vende en piezas, así que el total final depende del peso. Las bebidas ya van donadas. Si eliges los dos tipos de carne, baja los kilos de cada una con −. Precios revisados el 26/11/2026; las ofertas pueden cambiar.</p>
 </main>
 
 <script>
 var IMG="https://i5.walmartimages.cl/asr/",Q="?odnHeight=200&odnWidth=200&odnBg=FFFFFF";
 function kg(q){return q.toFixed(1).replace(".",",")+" kg";}
 var P=[
-{nom:"Lomo vetado",emo:"🥩",on:true,g:"carne",paso:0.5,
+{nom:"Lomo vetado",sub:"Se puede combinar con punta paleta",emo:"🥩",on:true,paso:0.5,
  img:"d529f529-d976-4558-9bab-38cb62a08e72.f302e9806d864a9ae8abd972381b5c22.jpeg",
  auto:function(n){return Math.round(n*5/16*2)/2},txt:kg,
  L:{u:"$15.190/kg",url:"https://www.lider.cl/ip/Carne-de-Vacuno-Lomo-Vetado-1-4-kg/00360857369000",c:function(q){return q*15190}},
  J:{u:"$19.990/kg",url:"https://www.jumbo.cl/lomo-vetado-cat-v-40/p",c:function(q){return q*19990}}},
-{nom:"Punta paleta",sub:"Más barata que el vetado",emo:"🥩",on:false,g:"carne",paso:0.5,
+{nom:"Punta paleta",sub:"Más barata. Se puede llevar junto con el vetado",emo:"🥩",on:false,paso:0.5,
  img:"027e2743-cfa3-47d2-a511-2028d3517430.d2f060ef04e59b42ab8752f2bd400290.jpeg",
  auto:function(n){return Math.round(n*5/16*2)/2},txt:kg,
  L:{u:"$11.390/kg",url:"https://www.lider.cl/ip/Carne-de-Vacuno-Punta-de-Paleta-2-2-kg/00360116138000",c:function(q){return q*11390}},
  J:{u:"$11.790/kg",url:"https://www.jumbo.cl/punta-paleta-cat-v/p",c:function(q){return q*11790}}},
-{nom:"Longanizas",emo:"🌭",on:true,paso:2,
+{nom:"Longanizas",sub:"Líder: paquete de 10 un. · Jumbo: paquete de 4 un.",emo:"🌭",on:true,paso:2,
  img:"6b6754d7-e796-4fd6-8759-64baff6391d6.45ec70eb3fdbccb365bd0cd2ade5b585.jpeg",
  auto:function(n){return n*2},txt:function(q){return q+" un."},
- L:{u:"paq. 10 a $3.790",url:"https://www.lider.cl/ip/Longanizas-Tradicionales-10-Un-0-8-kg/00780190701446",c:function(q){return Math.ceil(q/10)*3790}},
- J:{u:"paq. 4 a $4.990",url:"https://www.jumbo.cl/longaniza-angus-la-preferida-500-g-4-unidades/p",c:function(q){return Math.ceil(q/4)*4990}}},
+ L:{u:"$3.790 paquete de 10",pk:function(q){var k=Math.ceil(q/10);return k+(k==1?" paquete":" paquetes")+" = "+k*10+" un."},url:"https://www.lider.cl/ip/Longanizas-Tradicionales-10-Un-0-8-kg/00780190701446",c:function(q){return Math.ceil(q/10)*3790}},
+ J:{u:"$4.990 paquete de 4",pk:function(q){var k=Math.ceil(q/4);return k+(k==1?" paquete":" paquetes")+" = "+k*4+" un."},url:"https://www.jumbo.cl/longaniza-angus-la-preferida-500-g-4-unidades/p",c:function(q){return Math.ceil(q/4)*4990}}},
 {nom:"Marraquetas",emo:"🥖",on:true,paso:1,
  img:"d9573ef4-075c-4232-9d6e-51f5f9c9113d.12542c32db85fdc4ebc9cacb115f2e9e.jpeg",
  auto:function(n){return Math.ceil(n*20/16)},txt:function(q){return q+" un."},
@@ -128,7 +129,7 @@ var P=[
  auto:function(n){return Math.ceil(n/16)},txt:function(q){return q+(q==1?" bolsa":" bolsas")},
  L:{u:"$3.690 c/u",url:"https://www.lider.cl/ip/Carb-n-Tradicional/00040000727888",c:function(q){return q*3690}},
  J:{u:"$3.990 c/u",url:"https://www.jumbo.cl/carbon-tradicional-2-5-kg-beef-maker-1898800/p",c:function(q){return q*3990}}},
-{nom:"Agua mineral 1,6 L",emo:"💧",on:true,paso:1,
+{nom:"Agua mineral 1,6 L",sub:"Opcional · no estaba en el presupuesto",emo:"💧",on:false,paso:1,
  img:"f9b48c2a-b15a-43ed-b122-6499a9d9881f.a896b211bd785cf7ed36a1dac98134cb.jpeg",
  auto:function(n){return Math.ceil(n/16)},txt:function(q){return q+(q==1?" botella":" botellas")},
  L:{u:"$1.090 c/u",url:"https://www.lider.cl/ip/Agua-Mineral-Strong-Botella-1-6-L/00780162001074",c:function(q){return q*1090}},
@@ -149,7 +150,7 @@ P.forEach(function(p){p.adj=0;});
 function $(s){return "$"+Math.round(s).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");}
 function cant(p){return Math.max(0,p.auto(n)+p.adj);}
 function el(id){return document.getElementById(id);}
-function activar(p){p.on=true;if(p.g)P.forEach(function(o){if(o!==p&&o.g===p.g)o.on=false;});if(cant(p)<=0)p.adj=0;}
+function activar(p){p.on=true;if(cant(p)<=0)p.adj=0;}
 function armar(){
 var h="";
 P.forEach(function(p,i){
@@ -159,8 +160,8 @@ h+='<div class="item" id="c'+i+'">'+
 '<button class="chk" id="k'+i+'" aria-label="Incluir o quitar">✔</button></div>'+
 '<div class="l2"><div class="ctr"><button id="m'+i+'" aria-label="Menos">−</button><span id="q'+i+'"></span><button id="p'+i+'" aria-label="Más">+</button></div>'+
 '<div class="precios">'+
-'<div class="p" id="L'+i+'"><div class="tn" id="nL'+i+'">Líder</div><b id="pL'+i+'"></b>'+p.L.u+'<span class="bar" id="bL'+i+'"></span><a href="'+p.L.url+'" target="_blank" rel="noopener">ver precio ➜</a></div>'+
-'<div class="p" id="J'+i+'"><div class="tn" id="nJ'+i+'">Jumbo</div><b id="pJ'+i+'"></b>'+p.J.u+'<span class="bar" id="bJ'+i+'"></span><a href="'+p.J.url+'" target="_blank" rel="noopener">ver precio ➜</a></div>'+
+'<div class="p" id="L'+i+'"><div class="tn" id="nL'+i+'">Líder</div><b id="pL'+i+'"></b>'+p.L.u+'<span class="pk" id="kL'+i+'"></span><span class="bar" id="bL'+i+'"></span><a href="'+p.L.url+'" target="_blank" rel="noopener">ver precio ➜</a></div>'+
+'<div class="p" id="J'+i+'"><div class="tn" id="nJ'+i+'">Jumbo</div><b id="pJ'+i+'"></b>'+p.J.u+'<span class="pk" id="kJ'+i+'"></span><span class="bar" id="bJ'+i+'"></span><a href="'+p.J.url+'" target="_blank" rel="noopener">ver precio ➜</a></div>'+
 '</div></div></div>';
 });
 el("lista").innerHTML=h;
@@ -183,6 +184,8 @@ if(modo==="J")p.t="J";
 el("q"+i).textContent=p.txt(q);
 el("pL"+i).textContent=$(l);
 el("pJ"+i).textContent=$(j);
+el("kL"+i).textContent=p.L.pk?p.L.pk(q):"";
+el("kJ"+i).textContent=p.J.pk?p.J.pk(q):"";
 el("L"+i).className="p"+(p.t==="L"?" sel":"");
 el("J"+i).className="p"+(p.t==="J"?" sel":"");
 el("nL"+i).textContent=(p.t==="L"?"✔ ":"")+"Líder";
