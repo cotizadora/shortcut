@@ -104,7 +104,7 @@ details p{margin:6px 0}
 <p>Cada uno lleva su servicio y su plato.</p>
 </details>
 
-<p class="nota">Las cantidades parten del plan del grupo: 2 choripanes por persona y 5 kg de carne cada 16 personas. El pan sigue a las longanizas que se compran: cada marraqueta trae 2 pedazos y cada pedazo es un choripán. Al sumar o quitar personas se ajustan solas, y lo que cambies a mano se mantiene. La cuota se redondea hacia arriba a la centena y se calcula con el supermercado que elijas en cada producto. La carne se vende en piezas, así que el total final depende del peso. Las bebidas ya van donadas. Si eliges más de un corte de carne, baja los kilos de cada uno con −. Precios revisados el 26/11/2026; las ofertas pueden cambiar.</p>
+<p class="nota">Las longanizas parten en 2 paquetes de Líder (20 longanizas). La carne parte del plan del grupo: 5 kg cada 16 personas. El pan sigue a las longanizas que se compran: cada marraqueta trae 2 pedazos y cada pedazo es un choripán. Al sumar o quitar personas se ajustan solas, y lo que cambies a mano se mantiene. La cuota se redondea hacia arriba a la centena y se calcula con el supermercado que elijas en cada producto. La carne se vende en piezas, así que el total final depende del peso. Las bebidas ya van donadas. Si eliges más de un corte de carne, baja los kilos de cada uno con −. Precios revisados el 26/11/2026; las ofertas pueden cambiar.</p>
 </main>
 
 <script>
@@ -128,7 +128,7 @@ var P=[
  J:{u:"$37.990/kg",url:"https://www.jumbo.cl/lomo-vetado-eeuu-v/p",c:function(q){return q*37990}}},
 {id:"longa",nom:"Longanizas",sub:"Líder trae 10 por paquete · Jumbo trae 4 por paquete. Con + y − sumas o quitas un paquete",emo:"🌭",on:true,paso:10,
  img:"6b6754d7-e796-4fd6-8759-64baff6391d6.45ec70eb3fdbccb365bd0cd2ade5b585.jpeg",
- auto:function(n){return n*2},txt:function(q){var z=this.t==="J"?4:10,k=Math.ceil(q/z);return k+(k==1?" paquete":" paquetes")+"\n= "+k*z+" longanizas"},
+ auto:function(){return 20},txt:function(q){var z=this.t==="J"?4:10,k=Math.ceil(q/z);return k+(k==1?" paquete":" paquetes")+"\n("+k*z+" longanizas)"},
  L:{u:"$3.790 paquete de 10",pk:function(q){var k=Math.ceil(q/10);return k+(k==1?" paquete":" paquetes")+" = "+k*10+" un."},url:"https://www.lider.cl/ip/Longanizas-Tradicionales-10-Un-0-8-kg/00780190701446",c:function(q){return Math.ceil(q/10)*3790}},
  J:{u:"$4.990 paquete de 4",pk:function(q){var k=Math.ceil(q/4);return k+(k==1?" paquete":" paquetes")+" = "+k*4+" un."},url:"https://www.jumbo.cl/longaniza-angus-la-preferida-500-g-4-unidades/p",c:function(q){return Math.ceil(q/4)*4990}}},
 {id:"pan",nom:"Marraquetas para los choripanes",sub:"Se calcula sola: 1 marraqueta = 2 pedazos = 2 choripanes",emo:"🥖",on:true,paso:1,
