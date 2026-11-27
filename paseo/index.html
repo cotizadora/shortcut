@@ -97,23 +97,28 @@ details p{margin:6px 0}
 <p>Cada uno lleva su servicio y su plato.</p>
 </details>
 
-<p class="nota">Las cantidades parten del plan del grupo: 2 choripanes por persona y 5 kg de carne cada 16 personas. Al sumar o quitar personas se ajustan solas, y lo que cambies a mano se mantiene. La cuota se redondea hacia arriba a la centena y se calcula con el supermercado que elijas en cada producto. La carne se vende en piezas, así que el total final depende del peso. Las bebidas ya van donadas. Si eliges los dos tipos de carne, baja los kilos de cada una con −. Precios revisados el 26/11/2026; las ofertas pueden cambiar.</p>
+<p class="nota">Las cantidades parten del plan del grupo: 2 choripanes por persona y 5 kg de carne cada 16 personas. Al sumar o quitar personas se ajustan solas, y lo que cambies a mano se mantiene. La cuota se redondea hacia arriba a la centena y se calcula con el supermercado que elijas en cada producto. La carne se vende en piezas, así que el total final depende del peso. Las bebidas ya van donadas. Si eliges más de un corte de carne, baja los kilos de cada uno con −. Precios revisados el 26/11/2026; las ofertas pueden cambiar.</p>
 </main>
 
 <script>
 var IMG="https://i5.walmartimages.cl/asr/",Q="?odnHeight=200&odnWidth=200&odnBg=FFFFFF";
 function kg(q){return q.toFixed(1).replace(".",",")+" kg";}
 var P=[
-{nom:"Lomo vetado",sub:"Se puede combinar con punta paleta",emo:"🥩",on:true,paso:0.5,
+{nom:"Lomo vetado",sub:"Se puede combinar con otros cortes",emo:"🥩",on:true,paso:0.5,
  img:"d529f529-d976-4558-9bab-38cb62a08e72.f302e9806d864a9ae8abd972381b5c22.jpeg",
  auto:function(n){return Math.round(n*5/16*2)/2},txt:kg,
  L:{u:"$15.190/kg",url:"https://www.lider.cl/ip/Carne-de-Vacuno-Lomo-Vetado-1-4-kg/00360857369000",c:function(q){return q*15190}},
  J:{u:"$19.990/kg",url:"https://www.jumbo.cl/lomo-vetado-cat-v-40/p",c:function(q){return q*19990}}},
-{nom:"Punta paleta",sub:"Más barata. Se puede llevar junto con el vetado",emo:"🥩",on:false,paso:0.5,
+{nom:"Punta paleta",sub:"Más barata. Se puede combinar con otros cortes",emo:"🥩",on:false,paso:0.5,
  img:"027e2743-cfa3-47d2-a511-2028d3517430.d2f060ef04e59b42ab8752f2bd400290.jpeg",
  auto:function(n){return Math.round(n*5/16*2)/2},txt:kg,
  L:{u:"$11.390/kg",url:"https://www.lider.cl/ip/Carne-de-Vacuno-Punta-de-Paleta-2-2-kg/00360116138000",c:function(q){return q*11390}},
  J:{u:"$11.790/kg",url:"https://www.jumbo.cl/punta-paleta-cat-v/p",c:function(q){return q*11790}}},
+{nom:"Corte americano",sub:"Con grasa infiltrada · Líder: chuck roll asado americano Swift · Jumbo: lomo vetado americano Farmers",emo:"🇺🇸",on:false,paso:0.5,
+ img:"c1e3942d-9843-4c14-abbe-d7bb6f94681a.f1d66aa0a1b680d149949cad8760af17.jpeg",
+ auto:function(n){return Math.round(n*5/16*2)/2},txt:kg,
+ L:{u:"$18.790/kg",url:"https://www.lider.cl/ip/Chuck-roll-asado-americano/00209411000000",c:function(q){return q*18790}},
+ J:{u:"$37.990/kg",url:"https://www.jumbo.cl/lomo-vetado-eeuu-v/p",c:function(q){return q*37990}}},
 {nom:"Longanizas",sub:"Líder: paquete de 10 un. · Jumbo: paquete de 4 un.",emo:"🌭",on:true,paso:2,
  img:"6b6754d7-e796-4fd6-8759-64baff6391d6.45ec70eb3fdbccb365bd0cd2ade5b585.jpeg",
  auto:function(n){return n*2},txt:function(q){return q+" un."},
