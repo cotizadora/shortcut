@@ -47,11 +47,16 @@ main{padding:8px;max-width:620px;margin:0 auto}
 .l2 .ctr button{background:#7a1f12;color:#fff;width:36px;height:36px}
 .l2 .ctr span{min-width:64px;text-align:center;font-weight:bold;font-size:.9rem}
 .precios{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.p{border-radius:8px;padding:4px;text-align:center;font-size:.7rem;background:#f6f6f6;text-decoration:none;color:#222;display:block}
+.p{border-radius:8px;padding:4px;text-align:center;font-size:.7rem;background:#f6f6f6;color:#222;border:2px solid #ddd;cursor:pointer}
+.p .tn{font-weight:bold;font-size:.78rem}
 .p b{display:block;font-size:.95rem}
-.p u{color:#0b57d0}
-.p.gana{background:#e8f5e9;outline:2px solid #2e7d32}
-.p.gana b{color:#2e7d32}
+.p a{display:inline-block;margin-top:2px;color:#0b57d0;font-size:.7rem;padding:2px 4px}
+.p.sel{background:#e8f5e9;border-color:#2e7d32}
+.p.sel .tn{color:#2e7d32}
+.p .bar{color:#b26a00;font-weight:bold;font-size:.65rem;display:block}
+.modo{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px}
+.modo button{border:none;border-radius:6px;padding:7px 2px;font-size:.75rem;font-weight:bold;background:#fff;color:#7a1f12}
+.modo button.on{background:#ffd54f}
 details{background:#fff;border-radius:12px;padding:10px;margin-top:10px;font-size:.82rem}
 summary{font-weight:bold;color:#7a1f12}
 details p{margin:6px 0}
@@ -77,11 +82,12 @@ details p{margin:6px 0}
 </div>
 </div>
 </div>
+<div class="modo"><button id="mB" class="on">💡 Lo más barato</button><button id="mL">Todo Líder</button><button id="mJ">Todo Jumbo</button></div>
 <div class="tiendas"><span id="tL"></span><span id="tJ"></span></div>
 </div>
 
 <main>
-<p class="ayuda">Toca <b>+</b> o <b>−</b> para cambiar personas o cantidades. Toca <b>✔</b> para quitar o poner un producto. Toca un precio para verlo en el supermercado.</p>
+<p class="ayuda">Toca <b>+</b> o <b>−</b> para cambiar personas o cantidades. Toca <b>✔</b> para quitar o poner un producto. Toca <b>Líder</b> o <b>Jumbo</b> para elegir dónde comprar cada cosa, y <b>ver precio</b> para comprobarlo en su página.</p>
 <div id="lista"></div>
 
 <details>
@@ -90,7 +96,7 @@ details p{margin:6px 0}
 <p>Cada uno lleva su servicio y su plato.</p>
 </details>
 
-<p class="nota">Las cantidades parten del plan del grupo: 2 choripanes por persona y 5 kg de carne cada 16 personas. Al sumar o quitar personas se ajustan solas, y lo que cambies a mano se mantiene. La cuota se redondea hacia arriba a la centena y se calcula con el supermercado más barato. La carne se vende en piezas, así que el total final depende del peso. Las bebidas ya van donadas. Precios revisados el 26/11/2026; las ofertas pueden cambiar.</p>
+<p class="nota">Las cantidades parten del plan del grupo: 2 choripanes por persona y 5 kg de carne cada 16 personas. Al sumar o quitar personas se ajustan solas, y lo que cambies a mano se mantiene. La cuota se redondea hacia arriba a la centena y se calcula con el supermercado que elijas en cada producto. La carne se vende en piezas, así que el total final depende del peso. Las bebidas ya van donadas. Precios revisados el 26/11/2026; las ofertas pueden cambiar.</p>
 </main>
 
 <script>
@@ -138,7 +144,7 @@ var P=[
  L:{u:"$6.690 c/u",url:"https://www.lider.cl/ip/Cerveza-Lager-Latas-Pack-12-Latas-350-ml-c-u/00780210000058",c:function(q){return q*6690}},
  J:{u:"$6.990 c/u",url:"https://www.jumbo.cl/pack-12-unidades-cerveza-cristal-lager-4-6g-350-cc-1964131-pak/p",c:function(q){return q*6990}}}
 ];
-var n=15;
+var n=15,modo="B";
 P.forEach(function(p){p.adj=0;});
 function $(s){return "$"+Math.round(s).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");}
 function cant(p){return Math.max(0,p.auto(n)+p.adj);}
@@ -153,37 +159,49 @@ h+='<div class="item" id="c'+i+'">'+
 '<button class="chk" id="k'+i+'" aria-label="Incluir o quitar">✔</button></div>'+
 '<div class="l2"><div class="ctr"><button id="m'+i+'" aria-label="Menos">−</button><span id="q'+i+'"></span><button id="p'+i+'" aria-label="Más">+</button></div>'+
 '<div class="precios">'+
-'<a class="p" id="L'+i+'" href="'+p.L.url+'" target="_blank" rel="noopener">Líder<b id="pL'+i+'"></b>'+p.L.u+'<br><u>ver precio</u></a>'+
-'<a class="p" id="J'+i+'" href="'+p.J.url+'" target="_blank" rel="noopener">Jumbo<b id="pJ'+i+'"></b>'+p.J.u+'<br><u>ver precio</u></a>'+
+'<div class="p" id="L'+i+'"><div class="tn" id="nL'+i+'">Líder</div><b id="pL'+i+'"></b>'+p.L.u+'<span class="bar" id="bL'+i+'"></span><a href="'+p.L.url+'" target="_blank" rel="noopener">ver precio ➜</a></div>'+
+'<div class="p" id="J'+i+'"><div class="tn" id="nJ'+i+'">Jumbo</div><b id="pJ'+i+'"></b>'+p.J.u+'<span class="bar" id="bJ'+i+'"></span><a href="'+p.J.url+'" target="_blank" rel="noopener">ver precio ➜</a></div>'+
 '</div></div></div>';
 });
 el("lista").innerHTML=h;
 P.forEach(function(p,i){
 el("k"+i).onclick=function(){if(p.on&&cant(p)>0){p.on=false;}else{activar(p);}calc();};
 el("p"+i).onclick=function(){if(!p.on){activar(p);}else{p.adj+=p.paso;}calc();};
+el("L"+i).onclick=function(e){if(e.target.tagName==="A")return;p.t="L";modo="";calc();};
+el("J"+i).onclick=function(e){if(e.target.tagName==="A")return;p.t="J";modo="";calc();};
 el("m"+i).onclick=function(){if(!p.on)return;p.adj-=p.paso;if(cant(p)<=0){p.adj=-p.auto(n);p.on=false;}calc();};
 });
 }
 function calc(){
 el("n").textContent=n;
-var tL=0,tJ=0;
+var tL=0,tJ=0,tot=0;
 P.forEach(function(p,i){
 var q=cant(p),l=p.L.c(q),j=p.J.c(q),act=p.on&&q>0;
+if(modo==="B")p.t=(j<l)?"J":"L";
+if(modo==="L")p.t="L";
+if(modo==="J")p.t="J";
 el("q"+i).textContent=p.txt(q);
 el("pL"+i).textContent=$(l);
 el("pJ"+i).textContent=$(j);
-el("L"+i).className="p"+(act&&l<j?" gana":"");
-el("J"+i).className="p"+(act&&j<l?" gana":"");
+el("L"+i).className="p"+(p.t==="L"?" sel":"");
+el("J"+i).className="p"+(p.t==="J"?" sel":"");
+el("nL"+i).textContent=(p.t==="L"?"✔ ":"")+"Líder";
+el("nJ"+i).textContent=(p.t==="J"?"✔ ":"")+"Jumbo";
+el("bL"+i).textContent=l<j?"más barato":"";
+el("bJ"+i).textContent=j<l?"más barato":"";
 el("c"+i).className="item"+(act?"":" off");
 el("k"+i).textContent=act?"✔":"";
-if(act){tL+=l;tJ+=j;}
+if(act){tL+=l;tJ+=j;tot+=(p.t==="J"?j:l);}
 });
-var tienda=tL<=tJ?"Líder":"Jumbo",tot=Math.min(tL,tJ);
 el("cuota").textContent=$(Math.ceil(tot/n/100)*100);
-el("sub").textContent=tot>0?"Total "+$(tot)+" comprando en "+tienda:"No hay productos";
-el("tL").textContent="Líder: "+$(tL);
-el("tJ").textContent="Jumbo: "+$(tJ);
+el("sub").textContent=tot>0?"Total de la compra "+$(tot):"No hay productos";
+el("tL").textContent="Todo en Líder: "+$(tL);
+el("tJ").textContent="Todo en Jumbo: "+$(tJ);
+["B","L","J"].forEach(function(m){el("m"+m).className=modo===m?"on":"";});
 }
+el("mB").onclick=function(){modo="B";calc();};
+el("mL").onclick=function(){modo="L";calc();};
+el("mJ").onclick=function(){modo="J";calc();};
 el("mas").onclick=function(){if(n<80){n++;calc();}};
 el("menos").onclick=function(){if(n>1){n--;calc();}};
 armar();calc();
