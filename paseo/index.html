@@ -38,6 +38,10 @@ main{padding:8px;max-width:620px;margin:0 auto}
 .item{background:#fff;border-radius:12px;margin-bottom:8px;padding:8px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .item.off{opacity:.45}
 .item.opc{border:2px dashed #c9a227;background:#fffdf3}
+.ppc{margin-top:8px;padding:8px;background:#f6efe6;border-radius:8px;font-size:.78rem;text-align:center}
+.ppc button{margin:4px 3px 0;border:2px solid #7a1f12;background:#fff;color:#7a1f12;border-radius:6px;padding:6px 8px;font-weight:bold;font-size:.75rem}
+.ppc button.on{background:#7a1f12;color:#fff}
+.small2{margin-top:6px;color:#444}
 .sep{margin:16px 0 8px;padding:10px;border-radius:10px;background:#c9a227;color:#fff;font-weight:bold;text-align:center;font-size:1rem}
 .sep small{display:block;font-weight:normal;font-size:.75rem;margin-top:2px}
 .l1{display:flex;align-items:center;gap:8px}
@@ -100,7 +104,7 @@ details p{margin:6px 0}
 <p>Cada uno lleva su servicio y su plato.</p>
 </details>
 
-<p class="nota">Las cantidades parten del plan del grupo: 2 choripanes por persona y 5 kg de carne cada 16 personas. Al sumar o quitar personas se ajustan solas, y lo que cambies a mano se mantiene. La cuota se redondea hacia arriba a la centena y se calcula con el supermercado que elijas en cada producto. La carne se vende en piezas, así que el total final depende del peso. Las bebidas ya van donadas. Si eliges más de un corte de carne, baja los kilos de cada uno con −. Precios revisados el 26/11/2026; las ofertas pueden cambiar.</p>
+<p class="nota">Las cantidades parten del plan del grupo: 2 choripanes por persona y 5 kg de carne cada 16 personas. El pan sigue a las longanizas: cada choripán lleva 1 longaniza y 1 pedazo de marraqueta (o 2 si eliges media), y cada marraqueta entera trae 4 pedazos. Al sumar o quitar personas se ajustan solas, y lo que cambies a mano se mantiene. La cuota se redondea hacia arriba a la centena y se calcula con el supermercado que elijas en cada producto. La carne se vende en piezas, así que el total final depende del peso. Las bebidas ya van donadas. Si eliges más de un corte de carne, baja los kilos de cada uno con −. Precios revisados el 26/11/2026; las ofertas pueden cambiar.</p>
 </main>
 
 <script>
@@ -117,19 +121,20 @@ var P=[
  auto:function(n){return Math.round(n*5/16*2)/2},txt:kg,
  L:{u:"$11.390/kg",url:"https://www.lider.cl/ip/Carne-de-Vacuno-Punta-de-Paleta-2-2-kg/00360116138000",c:function(q){return q*11390}},
  J:{u:"$11.790/kg",url:"https://www.jumbo.cl/punta-paleta-cat-v/p",c:function(q){return q*11790}}},
-{nom:"Corte americano",sub:"Con grasa infiltrada · Líder: chuck roll asado americano Swift · Jumbo: lomo vetado americano Farmers",emo:"🇺🇸",on:false,paso:0.5,
+{opt:1,nom:"Corte americano",sub:"Con grasa infiltrada · Líder: chuck roll asado americano Swift · Jumbo: lomo vetado americano Farmers",emo:"🇺🇸",on:false,paso:0.5,
  img:"c1e3942d-9843-4c14-abbe-d7bb6f94681a.f1d66aa0a1b680d149949cad8760af17.jpeg",
  auto:function(n){return Math.round(n*5/16*2)/2},txt:kg,
  L:{u:"$18.790/kg",url:"https://www.lider.cl/ip/Chuck-roll-asado-americano/00209411000000",c:function(q){return q*18790}},
  J:{u:"$37.990/kg",url:"https://www.jumbo.cl/lomo-vetado-eeuu-v/p",c:function(q){return q*37990}}},
-{nom:"Longanizas",sub:"Líder: paquete de 10 un. · Jumbo: paquete de 4 un.",emo:"🌭",on:true,paso:2,
+{id:"longa",nom:"Longanizas",sub:"Líder: paquete de 10 un. · Jumbo: paquete de 4 un.",emo:"🌭",on:true,paso:2,
  img:"6b6754d7-e796-4fd6-8759-64baff6391d6.45ec70eb3fdbccb365bd0cd2ade5b585.jpeg",
  auto:function(n){return n*2},txt:function(q){return q+" un."},
  L:{u:"$3.790 paquete de 10",pk:function(q){var k=Math.ceil(q/10);return k+(k==1?" paquete":" paquetes")+" = "+k*10+" un."},url:"https://www.lider.cl/ip/Longanizas-Tradicionales-10-Un-0-8-kg/00780190701446",c:function(q){return Math.ceil(q/10)*3790}},
  J:{u:"$4.990 paquete de 4",pk:function(q){var k=Math.ceil(q/4);return k+(k==1?" paquete":" paquetes")+" = "+k*4+" un."},url:"https://www.jumbo.cl/longaniza-angus-la-preferida-500-g-4-unidades/p",c:function(q){return Math.ceil(q/4)*4990}}},
-{nom:"Marraquetas",emo:"🥖",on:true,paso:1,
+{id:"pan",nom:"Marraquetas para los choripanes",sub:"Se calcula sola según las longanizas. 1 marraqueta entera = 4 pedazos",emo:"🥖",on:true,paso:1,
  img:"d9573ef4-075c-4232-9d6e-51f5f9c9113d.12542c32db85fdc4ebc9cacb115f2e9e.jpeg",
- auto:function(n){return Math.ceil(n*20/16)},txt:function(q){return q+" un."},
+ auto:function(){var l=LG();var ch=(l.on?cant(l):0);return Math.ceil(ch*ppc/4)},
+ txt:function(q){return q+(q==1?" entera":" enteras")},
  L:{u:"$230 c/u",url:"https://www.lider.cl/ip/Pan-Marraqueta-Unidad/00228610000000",c:function(q){return q*230}},
  J:{u:"$2.090/kg aprox.",url:"https://www.jumbo.cl/marraqueta-grande-jumbo-v2-kg/p",c:function(q){return q*230}}},
 {nom:"Carbón 2,5 kg",emo:"🔥",on:true,paso:1,
@@ -189,6 +194,8 @@ var P=[
  J:{u:"$2.394 c/u",url:"https://www.jumbo.cl/lays-ta-350-gr-1949959/p",c:function(q){return q*2394}}}
 ];
 P=P.filter(function(p){return !p.opt}).concat(P.filter(function(p){return p.opt}));
+var ppc=1;
+function LG(){for(var k=0;k<P.length;k++)if(P[k].id==="longa")return P[k];}
 var n=15,modo="B";
 P.forEach(function(p){p.adj=0;});
 function $(s){return "$"+Math.round(s).toString().replace(/\B(?=(\d{3})+(?!\d))/g,".");}
@@ -207,9 +214,13 @@ h+='<div class="item'+(p.opt?' opc':'')+'" id="c'+i+'">'+
 '<div class="precios">'+
 '<div class="p" id="L'+i+'"><div class="tn" id="nL'+i+'">Líder</div><b id="pL'+i+'"></b>'+p.L.u+'<span class="pk" id="kL'+i+'"></span><span class="bar" id="bL'+i+'"></span><a href="'+p.L.url+'" target="_blank" rel="noopener">ver precio ➜</a></div>'+
 '<div class="p" id="J'+i+'"><div class="tn" id="nJ'+i+'">Jumbo</div><b id="pJ'+i+'"></b>'+p.J.u+'<span class="pk" id="kJ'+i+'"></span><span class="bar" id="bJ'+i+'"></span><a href="'+p.J.url+'" target="_blank" rel="noopener">ver precio ➜</a></div>'+
-'</div></div></div>';
+'</div></div>'+
+(p.id==="pan"?'<div class="ppc">Pan por choripán: <button id="pp1">1 pedazo</button><button id="pp2">2 pedazos (media)</button><div class="small2" id="ppTxt"></div></div>':'')+
+'</div>';
 });
 el("lista").innerHTML=h;
+el("pp1").onclick=function(){ppc=1;calc();};
+el("pp2").onclick=function(){ppc=2;calc();};
 P.forEach(function(p,i){
 el("k"+i).onclick=function(){if(p.on&&cant(p)>0){p.on=false;}else{activar(p);}calc();};
 el("p"+i).onclick=function(){if(!p.on){activar(p);}else{p.adj+=p.paso;}calc();};
@@ -241,6 +252,9 @@ el("c"+i).className="item"+(p.opt?" opc":"")+(act?"":" off");
 el("k"+i).textContent=act?"✔":"";
 if(act){tL+=l;tJ+=j;tot+=(p.t==="J"?j:l);}
 });
+el("pp1").className=ppc===1?"on":"";el("pp2").className=ppc===2?"on":"";
+var lq=LG().on?cant(LG()):0,pq=0;P.forEach(function(p){if(p.id==="pan")pq=p.on?cant(p):0;});
+el("ppTxt").textContent=lq+" choripanes necesitan "+(lq*ppc)+" pedazos = "+Math.ceil(lq*ppc/4)+" marraquetas enteras. Estás llevando "+pq+" ("+pq*4+" pedazos).";
 el("cuota").textContent=$(Math.ceil(tot/n/100)*100);
 el("sub").textContent=tot>0?"Total de la compra "+$(tot):"No hay productos";
 el("tL").textContent="Todo en Líder: "+$(tL);
