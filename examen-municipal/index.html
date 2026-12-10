@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Examen teórico Clase B · Cuestionarios municipales</title>
+<meta name="theme-color" content="#1f3a5f">
+<style>
+:root{--azul:#1f3a5f;--azul2:#2d5a8c;--fondo:#f3f5f8;--tarjeta:#fff;--texto:#1d2430;--suave:#5d6879;--ok:#1d8a4e;--okf:#e3f5ea;--mal:#c0392b;--malf:#fbe7e5;--amar:#f2b705;--borde:#d9dfe7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--fondo);color:var(--texto);font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.45}
+header{position:sticky;top:0;z-index:5;background:var(--azul);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
+header h1{font-size:16px;margin:0;flex:1;line-height:1.25}
+header small{display:block;font-weight:400;opacity:.85;font-size:13px}
+header button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:7px 10px;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:14px 12px 110px}
+nav.barra{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--borde);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav.barra button{border:0;background:none;padding:6px 2px;font-size:13px;color:var(--suave);display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:10px}
+nav.barra button span{font-size:22px;line-height:1}
+nav.barra button.activo{color:var(--azul);background:#e8eef6;font-weight:600}
+.tarjeta{background:var(--tarjeta);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+h2{font-size:20px;margin:4px 0 10px}
+h3{font-size:17px;margin:0 0 8px}
+p{margin:6px 0}
+.suave{color:var(--suave);font-size:14px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font-size:17px;font-weight:600;background:var(--azul2);color:#fff;margin:8px 0;text-align:center;text-decoration:none}
+.btn.sec{background:#e8eef6;color:var(--azul)}
+.btn.ok{background:var(--ok)}
+.btn:disabled{opacity:.45}
+.fila{display:flex;gap:8px}
+.fila>*{flex:1}
+.comuna{display:block;width:100%;text-align:left;border:2px solid var(--borde);background:#fff;border-radius:12px;padding:12px 14px;margin:8px 0;font-size:17px}
+.comuna b{display:block}
+.comuna.sel{border-color:var(--azul2);background:#eef4fb}
+.etq{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;background:#e8eef6;color:var(--azul);margin:2px 4px 2px 0;font-weight:600}
+.etq.nueva{background:#e3f5ea;color:var(--ok)}
+.etq.vieja{background:#fff3d6;color:#8a6200}
+.etq.doble{background:var(--amar);color:#000}
+.num{font-size:14px;color:var(--suave);display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.preg{font-size:19px;font-weight:600;margin:4px 0 8px}
+.instr{font-size:14px;color:var(--suave);font-style:italic;margin-bottom:8px}
+.fig{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--borde);margin:8px 0;background:#fff;cursor:zoom-in}
+.alt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:2px solid var(--borde);border-radius:12px;padding:12px;margin:8px 0;font-size:17px;color:var(--texto)}
+.alt .l{flex:0 0 30px;height:30px;border-radius:50%;border:2px solid var(--suave);display:flex;align-items:center;justify-content:center;font-weight:700}
+.alt.cuad .l{border-radius:7px}
+.alt.marcada{border-color:var(--azul2);background:#eef4fb}
+.alt.marcada .l{background:var(--azul2);border-color:var(--azul2);color:#fff}
+.alt.correcta{border-color:var(--ok);background:var(--okf)}
+.alt.correcta .l{background:var(--ok);border-color:var(--ok);color:#fff}
+.alt.erronea{border-color:var(--mal);background:var(--malf)}
+.alt.erronea .l{background:var(--mal);border-color:var(--mal);color:#fff}
+.res{border-radius:12px;padding:12px;margin:10px 0;font-weight:600}
+.res.ok{background:var(--okf);color:var(--ok)}
+.res.mal{background:var(--malf);color:var(--mal)}
+.nota{background:#fff8e1;border-left:4px solid var(--amar);padding:10px 12px;border-radius:8px;font-size:15px;margin:10px 0}
+.obs{background:#eef4fb;border-left:4px solid var(--azul2);padding:10px 12px;border-radius:8px;font-size:15px;margin:10px 0}
+.match{display:flex;align-items:center;gap:10px;margin:8px 0;padding:10px;border:2px solid var(--borde);border-radius:12px;background:#fff}
+.match span{flex:1}
+.match select{font-size:18px;padding:6px 10px;border-radius:8px;border:1px solid var(--borde)}
+.match.correcta{border-color:var(--ok);background:var(--okf)}
+.match.erronea{border-color:var(--mal);background:var(--malf)}
+.reloj{font-variant-numeric:tabular-nums;font-weight:700}
+.prog{height:8px;background:#e3e8ef;border-radius:8px;overflow:hidden;margin:6px 0 12px}
+.prog div{height:100%;background:var(--azul2)}
+.grilla{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}
+.grilla button{border:1px solid var(--borde);background:#fff;border-radius:8px;padding:8px 0;font-size:14px}
+.grilla button.resp{background:#e8eef6;border-color:var(--azul2)}
+.grilla button.ok{background:var(--okf);border-color:var(--ok);color:var(--ok);font-weight:700}
+.grilla button.mal{background:var(--malf);border-color:var(--mal);color:var(--mal);font-weight:700}
+.grilla button.actual{outline:3px solid var(--amar)}
+.opciones label{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:16px}
+.opciones input[type=checkbox]{width:22px;height:22px}
+input[type=number]{font-size:17px;padding:8px;border-radius:8px;border:1px solid var(--borde);width:100%}
+select.full{width:100%;font-size:16px;padding:8px;border-radius:8px;border:1px solid var(--borde);background:#fff}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:20;display:none;overflow:auto;-webkit-overflow-scrolling:touch}
+#zoom img{display:block;width:200%;max-width:none;height:auto;margin:auto}
+#zoom button{position:fixed;top:12px;right:12px;font-size:16px;padding:10px 14px;border-radius:10px;border:0;background:#fff;font-weight:700}
+#zoom .ayuda{position:fixed;bottom:16px;left:0;right:0;text-align:center;color:#fff;font-size:14px}
+.grande{font-size:42px;font-weight:800;text-align:center;margin:6px 0}
+.centro{text-align:center}
+.oculto{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="titulo">Examen teórico Clase B<small id="subtitulo">Cuestionarios oficiales de las municipalidades</small></h1>
+  <button id="btnComuna" type="button">Comuna</button>
+</header>
+<main id="app"></main>
+<nav class="barra" id="barra">
+  <button type="button" data-v="inicio"><span>🏠</span>Inicio</button>
+  <button type="button" data-v="estudio"><span>📖</span>Estudiar</button>
+  <button type="button" data-v="ensayo"><span>📝</span>Ensayo</button>
+  <button type="button" data-v="escuchar"><span>🎧</span>Escuchar</button>
+</nav>
+<div id="zoom"><button type="button" id="cerrarZoom">Cerrar ✕</button><img id="zoomImg" alt=""><div class="ayuda">Desliza para mover la imagen</div></div>
+<script src="datos.js"></script>
+<script>
+"use strict";
+const B=window.BANCO, ORDEN=["puente_alto","san_jose_de_maipo","san_miguel","isla_de_maipo"];
+const IMG_PREF=["san_miguel","puente_alto","isla_de_maipo","san_jose_de_maipo"];
+const $=s=>document.querySelector(s), app=$("#app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("adaB_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("adaB_"+k,JSON.stringify(v))}catch(e){}}};
+const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"");
+
+/* ---------- Bancos ---------- */
+function prep(c){return B[c].qs.map(q=>Object.assign({},q,{com:[c],uid:c+"_"+q.n,src:c}))}
+function mezcla(){
+  const mapa=new Map(), lista=[];
+  for(const c of IMG_PREF){for(const q of B[c].qs){
+    if(q.type==="elim")continue;
+    const altTxt=(q.alts||[]).map(a=>a[1]).join("|");
+    const ansTxt=q.type==="match"?JSON.stringify(q.ans):q.ans.map(l=>{const a=q.alts.find(x=>x[0]===l);return a?a[1]:l}).sort().join("|");
+    const k=norm(q.q)+"#"+norm(altTxt)+"#"+norm(ansTxt);
+    if(mapa.has(k)){mapa.get(k).com.push(c)}
+    else{const o=Object.assign({},q,{com:[c],uid:"mix_"+c+"_"+q.n,src:c});mapa.set(k,o);lista.push(o)}
+  }}
+  lista.sort((a,b)=>a.n-b.n||ORDEN.indexOf(a.src)-ORDEN.indexOf(b.src));
+  return lista;
+}
+const BANCOS={};
+function banco(id){if(!BANCOS[id])BANCOS[id]=id==="todas"?mezcla():prep(id);return BANCOS[id]}
+function nombreBanco(id){return id==="todas"?"Todas las comunas mezcladas":B[id].name}
+let st={banco:store.get("banco",null),vista:"inicio"};
+
+/* ---------- Voz ---------- */
+const voz={v:null,vel:store.get("vel",1),
+  elegir(){const vs=speechSynthesis.getVoices();this.v=vs.find(v=>/es[-_]CL/i.test(v.lang))||vs.find(v=>/es[-_](419|US|MX|AR|CO)/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang))||null},
+  decir(txt,fin){if(!("speechSynthesis" in window)){alert("Este navegador no tiene lectura en voz alta.");return}
+    speechSynthesis.cancel();const partes=txt.match(/[^.?!:;]+[.?!:;]*/g)||[txt];let i=0;
+    const sig=()=>{if(i>=partes.length){fin&&fin();return}const u=new SpeechSynthesisUtterance(partes[i++].trim());u.lang="es-CL";if(this.v)u.voice=this.v;u.rate=this.vel;u.onend=sig;u.onerror=()=>{};speechSynthesis.speak(u)};sig()},
+  parar(){try{speechSynthesis.cancel()}catch(e){}}};
+if("speechSynthesis" in window){voz.elegir();speechSynthesis.onvoiceschanged=()=>voz.elegir()}
+const limpiaVoz=s=>s.replace(/km\/hr|Km\/h|km\/h/g," kilómetros por hora").replace(/\(s\)/g,"s").replace(/\.\.\./g,", ").replace(/es\(son\)/g,"es o son");
+function textoPregunta(q){
+  let t="Pregunta "+q.n+". "+q.q+". ";
+  if(q.type==="match"){t+="Textos: "+q.alts.map(a=>a[0]+", "+a[1]).join(". ")+". "}
+  else{if(q.i)t+=q.i+". ";
+    if(q.alts.every(a=>!a[1]))t+="Las alternativas están en las imágenes: "+q.alts.map(a=>a[0]).join(", ")+". ";
+    else t+=q.alts.map(a=>"Alternativa "+a[0]+": "+a[1]).join(". ")+". "}
+  return limpiaVoz(t);
+}
+function textoRespuesta(q){
+  if(q.type==="match")return limpiaVoz("Respuesta correcta: "+q.alts.map(a=>a[1]+", señal número "+q.ans[a[0]]).join(". ")+".");
+  const r=q.ans.map(l=>{const a=q.alts.find(x=>x[0]===l);return a&&a[1]?l+": "+a[1]:"la "+l}).join(". Y también ");
+  return limpiaVoz((q.ans.length>1?"Respuestas correctas: ":"Respuesta correcta: ")+r+".");
+}
+
+/* ---------- Utilidades ---------- */
+function barajar(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function esCorrecta(q,r){if(!r)return false;
+  if(q.type==="match")return Object.keys(q.ans).every(k=>r[k]===q.ans[k]);
+  const a=[...q.ans].sort().join(""),b=[...r].sort().join("");return a===b}
+function figs(q){return q.figs.map(f=>`<img class="fig" loading="lazy" src="img/${f}" alt="Imagen original de la pregunta ${q.n}" data-z="img/${f}">`).join("")}
+function etiquetas(q){return q.com.map(c=>`<span class="etq ${B[c].ed.includes("actual")?"nueva":"vieja"}">${esc(B[c].name)}</span>`).join("")}
+function instrTxt(q){if(q.type==="multi2")return q.i+" (dos alternativas correctas)";if(q.type==="multi")return q.i+" (puede haber una o varias correctas)";return q.i}
+
+function pintarPregunta(q,resp,revisada,opc){
+  opc=opc||{};
+  let h=`<div class="num"><span>Pregunta N° ${q.n}${opc.pos?" · "+opc.pos:""}</span><span>${opc.doble?'<span class="etq doble">Doble puntaje</span>':""}</span></div>`;
+  h+=`<div>${etiquetas(q)}</div><div class="preg">${esc(q.q)}</div>`;
+  h+=`<div class="instr">${esc(instrTxt(q))}</div>`;
+  h+=figs(q);
+  if(q.type==="match"){
+    h+=q.alts.map(a=>{const v=resp&&resp[a[0]]||"";let cl="";if(revisada)cl=v===q.ans[a[0]]?"correcta":"erronea";
+      return `<div class="match ${cl}"><span><b>${a[0]})</b> ${esc(a[1])}</span><select data-m="${a[0]}" ${revisada?"disabled":""}><option value="">N°</option>${q.opts.map(o=>`<option ${o===v?"selected":""}>${o}</option>`).join("")}</select>${revisada&&v!==q.ans[a[0]]?` <b>→ ${q.ans[a[0]]}</b>`:""}</div>`}).join("");
+  }else{
+    const multi=q.type!=="single";
+    h+=q.alts.map(a=>{const m=resp&&resp.includes(a[0]);let cl=m?"marcada":"";
+      if(revisada){if(q.ans.includes(a[0]))cl="correcta";else if(m)cl="erronea";}
+      return `<button type="button" class="alt ${multi?"cuad":""} ${cl}" data-a="${a[0]}" ${revisada?"disabled":""}><span class="l">${a[0]}</span><span>${a[1]?esc(a[1]):"Alternativa "+a[0]+" (ver imagen)"}</span></button>`}).join("");
+  }
+  if(revisada){
+    const ok=esCorrecta(q,resp);
+    h+=`<div class="res ${ok?"ok":"mal"}">${ok?"✔ Correcta":"✘ Incorrecta. La respuesta oficial está marcada en verde."}</div>`;
+    if(q.obs)h+=`<div class="obs"><b>Comentario de la hoja de respuestas oficial:</b> ${esc(q.obs)}</div>`;
+  }
+  if(q.note&&(revisada||opc.verNota))h+=`<div class="nota">${esc(q.note)}</div>`;
+  return h;
+}
+function enlazarRespuesta(cont,q,getResp,setResp){
+  cont.querySelectorAll(".alt[data-a]").forEach(b=>b.onclick=()=>{
+    let r=getResp()||[];const l=b.dataset.a;
+    if(q.type==="single")r=[l];else r=r.includes(l)?r.filter(x=>x!==l):[...r,l].sort();
+    setResp(r);
+  });
+  cont.querySelectorAll("select[data-m]").forEach(s=>s.onchange=()=>{const r=Object.assign({},getResp()||{});r[s.dataset.m]=s.value;setResp(r)});
+}
+document.addEventListener("click",e=>{const z=e.target.closest("[data-z]");if(z){$("#zoomImg").src=z.dataset.z;$("#zoom").style.display="block"}});
+$("#cerrarZoom").onclick=()=>{$("#zoom").style.display="none"};
+
+/* ---------- Navegación ---------- */
+document.querySelectorAll("#barra button").forEach(b=>b.onclick=()=>ir(b.dataset.v));
+$("#btnComuna").onclick=()=>ir("inicio");
+function ir(v){voz.parar();detenerEscucha();if(v!=="inicio"&&!st.banco)v="inicio";st.vista=v;
+  document.querySelectorAll("#barra button").forEach(b=>b.classList.toggle("activo",b.dataset.v===v));
+  $("#subtitulo").textContent=st.banco?nombreBanco(st.banco):"Cuestionarios oficiales de las municipalidades";
+  window.scrollTo(0,0);({inicio:vInicio,estudio:vEstudio,ensayo:vEnsayo,escuchar:vEscuchar})[v]()}
+
+/* ---------- Inicio ---------- */
+function vInicio(){
+  let h=`<div class="tarjeta"><h2>Para Ada</h2><p>Aquí están los cuestionarios oficiales del examen teórico Clase B que publican las municipalidades, completos y con sus imágenes originales sacadas directamente de cada PDF.</p><p class="suave">Elige una comuna para estudiar su cuestionario tal como lo publica, o mézclalas todas.</p></div>`;
+  h+=`<div class="tarjeta"><h3>1. Elige el cuestionario</h3>`;
+  for(const c of ORDEN){const n=B[c].qs.filter(q=>q.type!=="elim").length, el=B[c].qs.length-n;
+    h+=`<button type="button" class="comuna ${st.banco===c?"sel":""}" data-b="${c}"><b>${esc(B[c].name)}</b><span class="etq ${B[c].ed.includes("actual")?"nueva":"vieja"}">${B[c].ed}</span> <span class="suave">${n} preguntas${el?" (1 eliminada)":""}</span></button>`}
+  h+=`<button type="button" class="comuna ${st.banco==="todas"?"sel":""}" data-b="todas"><b>Todas las comunas mezcladas</b><span class="suave">${banco("todas").length} preguntas distintas. Las que se repiten igual en varias comunas aparecen una sola vez, y las que cambian entre ediciones aparecen en sus dos versiones.</span></button></div>`;
+  if(st.banco){
+    const lista=banco(st.banco), prog=store.get("prog_"+st.banco,{});
+    const vistas=Object.keys(prog).length, buenas=Object.values(prog).filter(x=>x).length;
+    h+=`<div class="tarjeta"><h3>2. ¿Qué quieres hacer?</h3><p class="suave">Avance en ${esc(nombreBanco(st.banco))}: ${vistas} de ${lista.filter(q=>q.type!=="elim").length} respondidas, ${buenas} correctas.</p>
+    <button type="button" class="btn" data-ir="estudio">📖 Estudiar pregunta por pregunta</button>
+    <button type="button" class="btn" data-ir="ensayo">📝 Ensayo como el examen real</button>
+    <button type="button" class="btn" data-ir="escuchar">🎧 Escuchar para memorizar</button>`;
+    if(st.banco!=="todas")h+=`<p class="suave">Fuente: <a href="${B[st.banco].url}" target="_blank" rel="noopener">PDF de la Municipalidad de ${esc(B[st.banco].name)}</a>. Respuestas: ${esc(B[st.banco].keysrc)}.</p>`;
+    h+=`<button type="button" class="btn sec" id="borrar">Borrar mi avance de este cuestionario</button></div>`;
+  }
+  h+=`<div class="tarjeta"><h3>Cómo es el examen real</h3><p>35 preguntas, 3 de ellas con doble puntaje, en total 38 puntos. Se aprueba con 33 puntos. Tiempo: 45 minutos. Cuando dice "Marque la o las respuestas correctas" hay que marcar todas las correctas para que cuente.</p>
+  <p class="suave">Ojo: Puente Alto y San José de Maipo traen la edición actualizada (por ejemplo, la pregunta 134 aparece eliminada y cambian las de celular, sillas para niños e infracciones). San Miguel e Isla de Maipo traen la edición anterior. Las demás comunas de Santiago no publican el cuestionario en su sitio web o publican este mismo.</p></div>`;
+  app.innerHTML=h;
+  app.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{st.banco=b.dataset.b;store.set("banco",st.banco);estudio=null;ir("inicio");setTimeout(()=>{const t=app.querySelector("[data-ir]");t&&t.scrollIntoView({behavior:"smooth",block:"center"})},50)});
+  app.querySelectorAll("[data-ir]").forEach(b=>b.onclick=()=>ir(b.dataset.ir));
+  const br=$("#borrar");if(br)br.onclick=()=>{if(confirm("¿Borrar el avance de este cuestionario?")){store.set("prog_"+st.banco,{});store.set("pos_"+st.banco,0);vInicio()}};
+}
+
+/* ---------- Estudio ---------- */
+let estudio=null;
+function armarEstudio(){
+  const conf=store.get("conf_est",{orden:"normal",filtro:"todas"});
+  let l=banco(st.banco);const prog=store.get("prog_"+st.banco,{});
+  if(conf.filtro==="falladas")l=l.filter(q=>prog[q.uid]===false);
+  if(conf.filtro==="pendientes")l=l.filter(q=>!(q.uid in prog)&&q.type!=="elim");
+  if(conf.filtro==="imagenes")l=l.filter(q=>q.figs.length);
+  if(conf.orden==="azar")l=barajar(l);
+  estudio={lista:l,i:Math.min(store.get("pos_"+st.banco+"_"+conf.filtro+"_"+conf.orden,0),Math.max(0,l.length-1)),resp:{},rev:{},conf};
+}
+function vEstudio(){if(!estudio||estudio.banco!==st.banco){armarEstudio();estudio.banco=st.banco}pintarEstudio()}
+function pintarEstudio(){
+  const E=estudio,c=E.conf;
+  let h=`<div class="tarjeta"><div class="fila"><select class="full" id="fOrden"><option value="normal">En orden</option><option value="azar">Al azar</option></select><select class="full" id="fFiltro"><option value="todas">Todas</option><option value="pendientes">Sin responder</option><option value="falladas">Las que fallé</option><option value="imagenes">Solo con imagen</option></select></div></div>`;
+  if(!E.lista.length){app.innerHTML=h+`<div class="tarjeta centro"><p>No hay preguntas en este filtro. ${c.filtro==="falladas"?"¡No tienes preguntas falladas!":""}</p></div>`;enlazarFiltros();return}
+  const q=E.lista[E.i];
+  h+=`<div class="prog"><div style="width:${(E.i+1)/E.lista.length*100}%"></div></div>`;
+  h+=`<div class="tarjeta" id="cartaQ">`;
+  if(q.type==="elim")h+=`<div class="num"><span>Pregunta N° ${q.n} · ${E.i+1} de ${E.lista.length}</span></div><div>${etiquetas(q)}</div><div class="preg">${esc(q.q)}</div><div class="nota">${esc(q.note)}</div>`;
+  else{h+=pintarPregunta(q,E.resp[q.uid],E.rev[q.uid],{pos:(E.i+1)+" de "+E.lista.length});
+    h+=E.rev[q.uid]?`<button type="button" class="btn sec" id="reintentar">Intentar de nuevo</button>`:`<button type="button" class="btn ok" id="revisar">Revisar respuesta</button><button type="button" class="btn sec" id="ver">Ver respuesta sin contestar</button>`;}
+  h+=`<div class="fila"><button type="button" class="btn sec" id="oir">🔊 Pregunta</button><button type="button" class="btn sec" id="oirR">🔊 Respuesta</button></div>`;
+  h+=`</div><div class="fila"><button type="button" class="btn sec" id="ant" ${E.i===0?"disabled":""}>◀ Anterior</button><button type="button" class="btn" id="sig" ${E.i>=E.lista.length-1?"disabled":""}>Siguiente ▶</button></div>`;
+  h+=`<div class="tarjeta"><div class="fila"><input type="number" id="irN" min="1" max="280" placeholder="Ir a la pregunta N°"><button type="button" class="btn sec" id="irBtn" style="margin:0">Ir</button></div></div>`;
+  app.innerHTML=h;enlazarFiltros();
+  const carta=$("#cartaQ");
+  if(q.type!=="elim"&&!E.rev[q.uid])enlazarRespuesta(carta,q,()=>E.resp[q.uid],r=>{E.resp[q.uid]=r;pintarEstudio()});
+  const rv=$("#revisar");if(rv)rv.onclick=()=>{const r=E.resp[q.uid];if(!r||(Array.isArray(r)&&!r.length)||(q.type==="match"&&Object.values(r).filter(Boolean).length<4)){alert("Marca tu respuesta primero, o usa «Ver respuesta».");return}
+    E.rev[q.uid]=true;const prog=store.get("prog_"+st.banco,{});prog[q.uid]=esCorrecta(q,r);store.set("prog_"+st.banco,prog);pintarEstudio()};
+  const vr=$("#ver");if(vr)vr.onclick=()=>{E.resp[q.uid]=q.type==="match"?{}:[];E.rev[q.uid]=true;pintarEstudio()};
+  const ri=$("#reintentar");if(ri)ri.onclick=()=>{delete E.rev[q.uid];delete E.resp[q.uid];pintarEstudio()};
+  $("#oir").onclick=()=>voz.decir(q.type==="elim"?"Pregunta eliminada":textoPregunta(q));
+  $("#oirR").onclick=()=>voz.decir(q.type==="elim"?"Pregunta eliminada":textoRespuesta(q));
+  $("#ant").onclick=()=>mover(-1);$("#sig").onclick=()=>mover(1);
+  $("#irBtn").onclick=()=>{const n=+$("#irN").value;const j=E.lista.findIndex(x=>x.n===n);if(j<0){alert("Esa pregunta no está en la lista actual.");return}E.i=j;guardarPos();voz.parar();pintarEstudio();window.scrollTo(0,0)};
+}
+function guardarPos(){const c=estudio.conf;store.set("pos_"+st.banco+"_"+c.filtro+"_"+c.orden,estudio.i)}
+function mover(d){voz.parar();estudio.i=Math.max(0,Math.min(estudio.lista.length-1,estudio.i+d));guardarPos();pintarEstudio();window.scrollTo(0,0)}
+function enlazarFiltros(){const c=estudio.conf;$("#fOrden").value=c.orden;$("#fFiltro").value=c.filtro;
+  $("#fOrden").onchange=e=>{c.orden=e.target.value;store.set("conf_est",c);armarEstudio();estudio.banco=st.banco;pintarEstudio()};
+  $("#fFiltro").onchange=e=>{c.filtro=e.target.value;store.set("conf_est",c);armarEstudio();estudio.banco=st.banco;pintarEstudio()}}
+
+/* ---------- Ensayo ---------- */
+let ens=null,relojInt=null;
+function vEnsayo(){
+  if(ens&&ens.banco===st.banco&&!ens.fin){pintarEnsayo();return}
+  if(ens&&ens.banco===st.banco&&ens.fin){pintarResultado();return}
+  const hist=store.get("hist_"+st.banco,[]);
+  let h=`<div class="tarjeta"><h2>Ensayo de examen</h2><p>35 preguntas al azar de <b>${esc(nombreBanco(st.banco))}</b>. Tres valen doble. Necesitas 33 de 38 puntos. Tienes 45 minutos, igual que en el examen municipal.</p><p class="suave">Las respuestas se muestran al final, como en el examen real.</p><button type="button" class="btn" id="empezar">Comenzar ensayo</button></div>`;
+  if(hist.length)h+=`<div class="tarjeta"><h3>Tus últimos ensayos</h3>${hist.slice(-8).reverse().map(x=>`<p>${x.f}: <b>${x.p} de 38</b> ${x.p>=33?"✔ Aprobado":"✘ Reprobado"}</p>`).join("")}</div>`;
+  app.innerHTML=h;$("#empezar").onclick=()=>{
+    const l=barajar(banco(st.banco).filter(q=>q.type!=="elim")).slice(0,35);const dob=barajar([...Array(35).keys()]).slice(0,3);
+    ens={banco:st.banco,l,dob:new Set(dob),resp:{},i:0,fin:false,limite:Date.now()+45*60*1000};pintarEnsayo()};
+}
+function relojTxt(){const s=Math.max(0,Math.round((ens.limite-Date.now())/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function pintarEnsayo(){
+  clearInterval(relojInt);const q=ens.l[ens.i];const n=Object.keys(ens.resp).filter(k=>{const r=ens.resp[k];return r&&(Array.isArray(r)?r.length:Object.values(r).some(Boolean))}).length;
+  let h=`<div class="tarjeta"><div class="num"><span>Respondidas: ${n} de 35</span><span>⏱ <span class="reloj" id="reloj">${relojTxt()}</span></span></div><div class="prog"><div style="width:${(ens.i+1)/35*100}%"></div></div></div>`;
+  h+=`<div class="tarjeta" id="cartaQ">${pintarPregunta(q,ens.resp[ens.i],false,{pos:(ens.i+1)+" de 35",doble:ens.dob.has(ens.i)})}<button type="button" class="btn sec" id="oir">🔊 Escuchar pregunta</button></div>`;
+  h+=`<div class="fila"><button type="button" class="btn sec" id="ant" ${ens.i===0?"disabled":""}>◀ Anterior</button><button type="button" class="btn" id="sig">${ens.i===34?"Terminar":"Siguiente ▶"}</button></div>`;
+  h+=`<div class="tarjeta"><p class="suave">Toca un número para saltar:</p><div class="grilla">${ens.l.map((x,j)=>{const r=ens.resp[j];const ok=r&&(Array.isArray(r)?r.length:Object.values(r).some(Boolean));return `<button type="button" data-j="${j}" class="${ok?"resp":""} ${j===ens.i?"actual":""}">${j+1}</button>`}).join("")}</div><button type="button" class="btn ok" id="terminar">Entregar examen</button><button type="button" class="btn sec" id="abandonar">Abandonar ensayo</button></div>`;
+  app.innerHTML=h;
+  enlazarRespuesta($("#cartaQ"),q,()=>ens.resp[ens.i],r=>{ens.resp[ens.i]=r;pintarEnsayo()});
+  $("#oir").onclick=()=>voz.decir(textoPregunta(q));
+  $("#ant").onclick=()=>{voz.parar();ens.i--;pintarEnsayo();window.scrollTo(0,0)};
+  $("#sig").onclick=()=>{voz.parar();if(ens.i===34)terminar();else{ens.i++;pintarEnsayo();window.scrollTo(0,0)}};
+  app.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{voz.parar();ens.i=+b.dataset.j;pintarEnsayo();window.scrollTo(0,0)});
+  $("#terminar").onclick=terminar;$("#abandonar").onclick=()=>{if(confirm("¿Abandonar este ensayo?")){clearInterval(relojInt);ens=null;vEnsayo()}};
+  relojInt=setInterval(()=>{if(st.vista!=="ensayo"||!ens||ens.fin){clearInterval(relojInt);return}const r=$("#reloj");if(r)r.textContent=relojTxt();if(Date.now()>=ens.limite){clearInterval(relojInt);alert("Se acabó el tiempo.");terminar(true)}},1000);
+}
+function terminar(forzado){
+  if(!forzado){const n=ens.l.filter((q,j)=>{const r=ens.resp[j];return !(r&&(Array.isArray(r)?r.length:Object.values(r).some(Boolean)))}).length;if(n&&!confirm("Te faltan "+n+" preguntas. ¿Entregar igual?"))return}
+  clearInterval(relojInt);ens.fin=true;let p=0;const prog=store.get("prog_"+st.banco,{});
+  ens.l.forEach((q,j)=>{const ok=esCorrecta(q,ens.resp[j]);if(ok)p+=ens.dob.has(j)?2:1;prog[q.uid]=ok});store.set("prog_"+st.banco,prog);
+  ens.p=p;const hist=store.get("hist_"+st.banco,[]);const d=new Date();hist.push({f:d.toLocaleDateString("es-CL")+" "+d.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit"}),p});store.set("hist_"+st.banco,hist.slice(-30));
+  ens.ver=null;pintarResultado();window.scrollTo(0,0);
+}
+function pintarResultado(){
+  const ap=ens.p>=33;
+  let h=`<div class="tarjeta centro"><div class="grande" style="color:${ap?"var(--ok)":"var(--mal)"}">${ens.p} / 38</div><h2>${ap?"¡Aprobado!":"Reprobado"}</h2><p class="suave">Se aprueba con 33 puntos. Toca un número para revisar esa pregunta.</p><div class="grilla">${ens.l.map((q,j)=>`<button type="button" data-j="${j}" class="${esCorrecta(q,ens.resp[j])?"ok":"mal"} ${ens.ver===j?"actual":""}">${j+1}</button>`).join("")}</div><button type="button" class="btn" id="otro">Hacer otro ensayo</button></div>`;
+  if(ens.ver!=null){const q=ens.l[ens.ver];h+=`<div class="tarjeta" id="rev">${pintarPregunta(q,ens.resp[ens.ver],true,{pos:(ens.ver+1)+" de 35",doble:ens.dob.has(ens.ver)})}<button type="button" class="btn sec" id="oirR">🔊 Escuchar respuesta</button></div>`}
+  app.innerHTML=h;
+  app.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{ens.ver=+b.dataset.j;pintarResultado();$("#rev").scrollIntoView({behavior:"smooth"})});
+  $("#otro").onclick=()=>{ens=null;vEnsayo()};
+  const o=$("#oirR");if(o)o.onclick=()=>voz.decir(textoRespuesta(ens.l[ens.ver]));
+}
+
+/* ---------- Escuchar ---------- */
+let esc_={on:false,i:store.get("escI",{}),lista:null};
+function detenerEscucha(){esc_.on=false;voz.parar()}
+function vEscuchar(){
+  esc_.lista=banco(st.banco).filter(q=>q.type!=="elim");let i=esc_.i[st.banco]||0;if(i>=esc_.lista.length)i=0;
+  const q=esc_.lista[i];
+  let h=`<div class="tarjeta"><h2>Escuchar para memorizar</h2><p class="suave">Lee en voz alta cada pregunta y enseguida su respuesta correcta, y pasa sola a la siguiente. Sirve para repasar con el celular en el bolsillo o mientras haces otra cosa.</p>
+  <div class="opciones"><label>Velocidad de la voz <select class="full" id="vel" style="width:auto"><option value="0.8">Lenta</option><option value="1">Normal</option><option value="1.2">Rápida</option><option value="1.4">Muy rápida</option></select></label>
+  <label><input type="checkbox" id="soloResp" ${store.get("soloResp",false)?"checked":""}> Leer solo la pregunta y la respuesta correcta (sin las demás alternativas)</label></div></div>`;
+  h+=`<div class="tarjeta" id="cartaQ"><div class="num"><span>Pregunta N° ${q.n} · ${i+1} de ${esc_.lista.length}</span></div><div>${etiquetas(q)}</div><div class="preg">${esc(q.q)}</div>${figs(q)}<div id="respE">${pintarSoloRespuesta(q)}</div></div>`;
+  h+=`<div class="fila"><button type="button" class="btn sec" id="ant">◀</button><button type="button" class="btn ${esc_.on?"sec":"ok"}" id="play">${esc_.on?"⏸ Pausar":"▶ Reproducir"}</button><button type="button" class="btn sec" id="sig">▶▶</button></div>`;
+  app.innerHTML=h;$("#vel").value=String(voz.vel);
+  $("#vel").onchange=e=>{voz.vel=+e.target.value;store.set("vel",voz.vel)};
+  $("#soloResp").onchange=e=>store.set("soloResp",e.target.checked);
+  const setI=j=>{esc_.i[st.banco]=(j+esc_.lista.length)%esc_.lista.length;store.set("escI",esc_.i)};
+  $("#ant").onclick=()=>{const on=esc_.on;detenerEscucha();setI(i-1);vEscuchar();if(on)iniciar()};
+  $("#sig").onclick=()=>{const on=esc_.on;detenerEscucha();setI(i+1);vEscuchar();if(on)iniciar()};
+  $("#play").onclick=()=>{if(esc_.on){detenerEscucha();vEscuchar()}else iniciar()};
+  function iniciar(){esc_.on=true;const b=$("#play");b.textContent="⏸ Pausar";b.className="btn sec";
+    const t1=store.get("soloResp",false)?limpiaVoz("Pregunta "+q.n+". "+q.q):textoPregunta(q);
+    voz.decir(t1,()=>{if(!esc_.on)return;setTimeout(()=>{if(!esc_.on)return;voz.decir(textoRespuesta(q),()=>{if(!esc_.on)return;setTimeout(()=>{if(!esc_.on||st.vista!=="escuchar")return;setI(i+1);vEscuchar();iniciar()},1200)})},700)})}
+  if(esc_.on){esc_.on=false;iniciar()}
+}
+function pintarSoloRespuesta(q){
+  if(q.type==="match")return `<div class="obs"><b>Respuesta:</b><br>${q.alts.map(a=>`${a[0]}) ${esc(a[1])} → señal N° ${q.ans[a[0]]}`).join("<br>")}</div>`;
+  return q.alts.map(a=>q.ans.includes(a[0])?`<div class="alt correcta"><span class="l">${a[0]}</span><span>${a[1]?esc(a[1]):"Alternativa "+a[0]+" (ver imagen)"}</span></div>`:"").join("")+(q.obs?`<div class="obs">${esc(q.obs)}</div>`:"")+(q.note?`<div class="nota">${esc(q.note)}</div>`:"");
+}
+
+ir(st.banco&&(B[st.banco]||st.banco==="todas")?"inicio":"inicio");
+</script>
+</body>
+</html>
