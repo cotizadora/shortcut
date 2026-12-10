@@ -7,9 +7,9 @@
 <meta name="description" content="Los cuestionarios oficiales del examen teórico Clase B que publican las municipalidades, con sus imágenes originales, ensayo con puntaje y audio.">
 <meta name="theme-color" content="#13263f">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Examen teórico Clase B · Para Ada">
+<meta property="og:title" content="Examen teórico Clase B · Ada ✨">
 <meta property="og:description" content="Las 280 preguntas oficiales de las municipalidades, con imágenes originales, ensayo con puntaje y audio.">
-<meta property="og:image" content="https://cotizadora.github.io/shortcut/examen-municipal/og.jpg">
+<meta property="og:image" content="https://cotizadora.github.io/shortcut/examen-municipal/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://cotizadora.github.io/shortcut/examen-municipal/">
@@ -286,7 +286,7 @@ function ir(v){voz.parar();detenerEscucha();document.querySelectorAll(".confeti,
 /* ---------- Inicio ---------- */
 function vInicio(){
   const primera=!store.get("visto",false);
-  let h=`<div class="hero"><h2>${primera?"Hola, Ada 👋":"Hola, Ada"}</h2><p>Aquí están los cuestionarios oficiales del examen teórico Clase B que publican las municipalidades, completos y con sus imágenes originales.</p>${audioHTML()}<details class="trans"><summary style="color:#ffd45c">Leer la explicación ▾</summary><div style="color:#dbe6f3">${TRANSCRIPCION}</div></details></div>`;
+  let h=`<div class="hero"><h2>Hola, Ada ✨</h2><p>Aquí están los cuestionarios oficiales del examen teórico Clase B que publican las municipalidades, completos y con sus imágenes originales.</p>${audioHTML()}<details class="trans"><summary style="color:#ffd45c">Leer la explicación ▾</summary><div style="color:#dbe6f3">${TRANSCRIPCION}</div></details></div>`;
   h+=`<div class="card anim" style="animation-delay:.05s"><h3>1 · Elige tu cuestionario</h3><p class="suave">Cada comuna tal como lo publica, o todas mezcladas.</p>`;
   for(const c of ORDEN){const a=avance(c);h+=`<button type="button" class="com ${st.banco===c?"sel":""}" data-b="${c}">${anillo(a.pct)}<div class="txt"><b>${esc(B[c].name)}</b><span class="etq ${B[c].ed.includes("actual")?"nueva":"vieja"}">${B[c].ed}</span><div class="suave">${a.ok} de ${a.total} aprendidas${B[c].qs.length>a.total?" · 1 eliminada":""}</div></div></button>`}
   const am=avance("todas");h+=`<button type="button" class="com ${st.banco==="todas"?"sel":""}" data-b="todas">${anillo(am.pct)}<div class="txt"><b>Todas mezcladas</b><span class="etq">Las dos ediciones</span><div class="suave">${am.total} preguntas distintas, sin repetir</div></div></button></div>`;
